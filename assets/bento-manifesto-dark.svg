@@ -65,7 +65,7 @@
     
         
         <text x="28" y="194" fill="#B7B1C7" font-size="9.5" font-weight="600" letter-spacing="0.16em">COMMITS</text>
-        <text x="28" y="222" class="serif" fill="#FFF7ED" font-size="25" font-weight="700" letter-spacing="0.02em">95</text>
+        <text x="28" y="222" class="serif" fill="#FFF7ED" font-size="25" font-weight="700" letter-spacing="0.02em">97</text>
       
         <line x1="148" y1="178" x2="148" y2="222" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1" />
         <text x="166" y="194" fill="#B7B1C7" font-size="9.5" font-weight="600" letter-spacing="0.16em">STREAK</text>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-label="Neural Galaxy Stack Map — dark">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="394" viewBox="0 0 1000 394" role="img" aria-label="Neural Galaxy Stack Map — dark">
   <title>Neural Galaxy Stack Map — dark</title>
   <defs>
     
@@ -29,127 +29,127 @@
     .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   </style>
   
-    <!-- Section Title Row (frameless) -->
-    <circle cx="28" cy="28" r="2.9" fill="#C084FC" />
-    <text x="39" y="31.5" fill="#B7B1C7" font-size="10.8" font-weight="600" letter-spacing="0.18em">02 · SYSTEM TOPOLOGY</text>
-    <text x="24" y="57" class="serif" fill="#FFF7ED" font-size="27" font-style="italic" font-weight="600">Neural Stack Orbit</text>
+    <!-- Section Title Row (frameless, generous +12px air gap above serif headline) -->
+    <circle cx="28" cy="22.5" r="2.9" fill="#C084FC" />
+    <text x="39" y="26" fill="#B7B1C7" font-size="10.8" font-weight="600" letter-spacing="0.18em">02 · SYSTEM TOPOLOGY</text>
+    <text x="24" y="64" class="serif" fill="#FFF7ED" font-size="27" font-style="italic" font-weight="600">Neural Stack Orbit</text>
 
     <!-- Legend Top Right -->
-    <circle cx="788" cy="30" r="3" fill="#FFFFFF" />
-    <text x="798" y="33.5" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.13em">CORE</text>
-    <circle cx="868" cy="30" r="3" fill="#FDBA74" />
-    <text x="878" y="33.5" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.13em">BUILDING</text>
+    <circle cx="788" cy="24" r="3" fill="#FFFFFF" />
+    <text x="798" y="27.5" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.13em">CORE</text>
+    <circle cx="868" cy="24" r="3" fill="#FDBA74" />
+    <text x="878" y="27.5" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.13em">BUILDING</text>
 
     <!-- Soft Atmospheric Core Halo -->
-    <ellipse cx="500" cy="204" rx="280" ry="150" fill="url(#sg-dark-core-aura)" />
+    <ellipse cx="500" cy="218" rx="280" ry="150" fill="url(#sg-dark-core-aura)" />
 
     <!-- 3 Nested Concentric Orbital Rings -->
-    <g transform="rotate(-4 500 204)">
-      <ellipse cx="500" cy="204" rx="126" ry="52" fill="none" stroke="url(#sg-dark-ring-grad)" stroke-width="1.2" />
-      <ellipse cx="500" cy="204" rx="250" ry="102" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-dasharray="4 6" stroke-width="1" />
-      <ellipse cx="500" cy="204" rx="392" ry="146" fill="none" stroke="rgba(255, 255, 255, 0.11)" stroke-width="0.95" />
+    <g transform="rotate(-4 500 218)">
+      <ellipse cx="500" cy="218" rx="126" ry="52" fill="none" stroke="url(#sg-dark-ring-grad)" stroke-width="1.2" />
+      <ellipse cx="500" cy="218" rx="250" ry="102" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-dasharray="4 6" stroke-width="1" />
+      <ellipse cx="500" cy="218" rx="392" ry="146" fill="none" stroke="rgba(255, 255, 255, 0.11)" stroke-width="0.95" />
     </g>
 
     <!-- Synaptic Filaments + Travelling Light Impulses -->
-    <path id="sg-dark-syn-0-0" d="M 500 204 Q 359.0 132.5 182 105" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-0-1" d="M 500 204 Q 440.0 139.5 344 119" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-0-2" d="M 500 204 Q 367.0 156.5 198 153" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-0-3" d="M 500 204 Q 455.0 163.5 374 167" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-1-0" d="M 500 204 Q 560.0 139.5 656 119" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-1-1" d="M 500 204 Q 642.0 132.5 820 105" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-1-2" d="M 500 204 Q 546.0 163.5 628 167" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-1-3" d="M 500 204 Q 627.0 156.5 790 153" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-2-0" d="M 500 204 Q 364.0 248.5 192 249" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-2-1" d="M 500 204 Q 452.0 241.5 368 235" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-2-2" d="M 500 204 Q 356.0 273.5 176 299" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-2-3" d="M 500 204 Q 449.0 266.5 362 285" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-3-0" d="M 500 204 Q 545.0 241.5 626 235" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-3-1" d="M 500 204 Q 627.0 248.5 790 249" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="0.85" />
-<path id="sg-dark-syn-3-2" d="M 500 204 Q 552.0 266.5 640 285" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="1.1" />
-<path id="sg-dark-syn-3-3" d="M 500 204 Q 640.0 273.5 816 299" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="0.85" />
+    <path id="sg-dark-syn-0-0" d="M 500 218 Q 359.0 146.5 182 119" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-0-1" d="M 500 218 Q 440.0 153.5 344 133" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-0-2" d="M 500 218 Q 367.0 170.5 198 167" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-0-3" d="M 500 218 Q 455.0 177.5 374 181" fill="none" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-1-0" d="M 500 218 Q 560.0 153.5 656 133" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-1-1" d="M 500 218 Q 642.0 146.5 820 119" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-1-2" d="M 500 218 Q 546.0 177.5 628 181" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-1-3" d="M 500 218 Q 627.0 170.5 790 167" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-2-0" d="M 500 218 Q 364.0 262.5 192 263" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-2-1" d="M 500 218 Q 452.0 255.5 368 249" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-2-2" d="M 500 218 Q 356.0 287.5 176 313" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-2-3" d="M 500 218 Q 449.0 280.5 362 299" fill="none" stroke="#C084FC" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-3-0" d="M 500 218 Q 545.0 255.5 626 249" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-3-1" d="M 500 218 Q 627.0 262.5 790 263" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="0.85" />
+<path id="sg-dark-syn-3-2" d="M 500 218 Q 552.0 280.5 640 299" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="1.1" />
+<path id="sg-dark-syn-3-3" d="M 500 218 Q 640.0 287.5 816 313" fill="none" stroke="#F472B6" stroke-opacity="0.28" stroke-width="0.85" />
     
           <circle r="2.6" fill="#FDBA74" opacity="0">
-            <animateMotion dur="3.4s" begin="0.00s" repeatCount="indefinite" path="M 500 204 Q 359.0 132.5 182 105" />
+            <animateMotion dur="3.4s" begin="0.00s" repeatCount="indefinite" path="M 500 218 Q 359.0 146.5 182 119" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="3.4s" begin="0.00s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#FDBA74" opacity="0">
-            <animateMotion dur="4.2s" begin="0.60s" repeatCount="indefinite" path="M 500 204 Q 367.0 156.5 198 153" />
+            <animateMotion dur="4.2s" begin="0.60s" repeatCount="indefinite" path="M 500 218 Q 367.0 170.5 198 167" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="4.2s" begin="0.60s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#34D399" opacity="0">
-            <animateMotion dur="4.0s" begin="0.55s" repeatCount="indefinite" path="M 500 204 Q 560.0 139.5 656 119" />
+            <animateMotion dur="4.0s" begin="0.55s" repeatCount="indefinite" path="M 500 218 Q 560.0 153.5 656 133" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="4.0s" begin="0.55s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#34D399" opacity="0">
-            <animateMotion dur="4.8s" begin="1.15s" repeatCount="indefinite" path="M 500 204 Q 546.0 163.5 628 167" />
+            <animateMotion dur="4.8s" begin="1.15s" repeatCount="indefinite" path="M 500 218 Q 546.0 177.5 628 181" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="4.8s" begin="1.15s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#C084FC" opacity="0">
-            <animateMotion dur="4.6s" begin="1.10s" repeatCount="indefinite" path="M 500 204 Q 364.0 248.5 192 249" />
+            <animateMotion dur="4.6s" begin="1.10s" repeatCount="indefinite" path="M 500 218 Q 364.0 262.5 192 263" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="4.6s" begin="1.10s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#C084FC" opacity="0">
-            <animateMotion dur="5.4s" begin="1.70s" repeatCount="indefinite" path="M 500 204 Q 356.0 273.5 176 299" />
+            <animateMotion dur="5.4s" begin="1.70s" repeatCount="indefinite" path="M 500 218 Q 356.0 287.5 176 313" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="5.4s" begin="1.70s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#F472B6" opacity="0">
-            <animateMotion dur="5.2s" begin="1.65s" repeatCount="indefinite" path="M 500 204 Q 545.0 241.5 626 235" />
+            <animateMotion dur="5.2s" begin="1.65s" repeatCount="indefinite" path="M 500 218 Q 545.0 255.5 626 249" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="5.2s" begin="1.65s" repeatCount="indefinite" />
           </circle>
         
 
           <circle r="2.6" fill="#F472B6" opacity="0">
-            <animateMotion dur="6.0s" begin="2.25s" repeatCount="indefinite" path="M 500 204 Q 552.0 266.5 640 285" />
+            <animateMotion dur="6.0s" begin="2.25s" repeatCount="indefinite" path="M 500 218 Q 552.0 280.5 640 299" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="6.0s" begin="2.25s" repeatCount="indefinite" />
           </circle>
         
 
     <!-- Liquid-Chrome Core -->
-    <circle cx="500" cy="204" r="50" fill="url(#sg-dark-chrome-orb)" stroke="rgba(255, 255, 255, 0.44)" stroke-width="1.4" />
-    <circle cx="500" cy="204" r="42" fill="#101526" fill-opacity="0.86" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.85" />
-    <text x="500" y="201" text-anchor="middle" class="serif" fill="#FFF7ED" font-size="18.5" font-weight="700" letter-spacing="0.12em">SARIT</text>
-    <text x="500" y="218" text-anchor="middle" fill="#FDBA74" font-size="9.6" font-weight="600" letter-spacing="0.12em">· STACK</text>
+    <circle cx="500" cy="218" r="50" fill="url(#sg-dark-chrome-orb)" stroke="rgba(255, 255, 255, 0.44)" stroke-width="1.4" />
+    <circle cx="500" cy="218" r="42" fill="#101526" fill-opacity="0.86" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.85" />
+    <text x="500" y="215" text-anchor="middle" class="serif" fill="#FFF7ED" font-size="18.5" font-weight="700" letter-spacing="0.12em">SARIT</text>
+    <text x="500" y="232" text-anchor="middle" fill="#FDBA74" font-size="9.6" font-weight="600" letter-spacing="0.12em">· STACK</text>
 
     <!-- Quadrant Labels -->
-    <text x="28" y="78" fill="#FDBA74" font-size="10.4" font-weight="700" letter-spacing="0.16em">FRONTEND</text>
-    <text x="972" y="78" text-anchor="end" fill="#34D399" font-size="10.4" font-weight="700" letter-spacing="0.16em">BACKEND &amp; DATA</text>
-    <text x="28" y="346" fill="#C084FC" font-size="10.4" font-weight="700" letter-spacing="0.16em">AI &amp; SYSTEMS</text>
-    <text x="972" y="346" text-anchor="end" fill="#F472B6" font-size="10.4" font-weight="700" letter-spacing="0.16em">INFRA &amp; WORKFLOW</text>
+    <text x="28" y="92" fill="#FDBA74" font-size="10.4" font-weight="700" letter-spacing="0.16em">FRONTEND</text>
+    <text x="972" y="92" text-anchor="end" fill="#34D399" font-size="10.4" font-weight="700" letter-spacing="0.16em">BACKEND &amp; DATA</text>
+    <text x="28" y="362" fill="#C084FC" font-size="10.4" font-weight="700" letter-spacing="0.16em">AI &amp; SYSTEMS</text>
+    <text x="972" y="362" text-anchor="end" fill="#F472B6" font-size="10.4" font-weight="700" letter-spacing="0.16em">INFRA &amp; WORKFLOW</text>
 
     <!-- 16 Frosted-Glass Orbital Nodes -->
     
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="24" y="88" width="158" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="24" y="102" width="158" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="41" y1="88.75" x2="165" y2="88.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(34, 95) scale(0.83)">
+        <line x1="41" y1="102.75" x2="165" y2="102.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(34, 109) scale(0.83)">
           
           <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178C6" fill-opacity="0.22" stroke="#3178C6" stroke-width="1.5" />
           <path d="M 5.8 10.5 H 12.2 M 9 10.5 V 18.2" stroke="#93C5FD" stroke-width="1.9" stroke-linecap="square" />
           <path d="M 18.2 11.4 C 17.5 10.6 16.5 10.4 15.4 10.6 C 14.3 10.8 13.7 11.5 13.7 12.3 C 13.7 13.2 14.4 13.7 15.8 14.1 C 17.4 14.5 18.4 15.1 18.4 16.3 C 18.4 17.5 17.3 18.3 15.8 18.3 C 14.5 18.3 13.6 17.8 13.1 17.1" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
         
         </g>
-        <text x="59" y="109" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">TypeScript</text>
-        <circle cx="169" cy="105" r="2.8" fill="#FFFFFF" />
+        <text x="59" y="123" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">TypeScript</text>
+        <circle cx="169" cy="119" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="194" y="102" width="150" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="194" y="116" width="150" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="211" y1="102.75" x2="327" y2="102.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(204, 109) scale(0.83)">
+        <line x1="211" y1="116.75" x2="327" y2="116.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(204, 123) scale(0.83)">
           
           <circle cx="12" cy="12" r="2.2" fill="#61DAFB" />
           <ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61DAFB" stroke-width="1.4" />
@@ -157,59 +157,59 @@
           <ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61DAFB" stroke-width="1.4" transform="rotate(120 12 12)" />
         
         </g>
-        <text x="229" y="123" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">React</text>
-        <circle cx="331" cy="119" r="2.8" fill="#FFFFFF" />
+        <text x="229" y="137" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">React</text>
+        <circle cx="331" cy="133" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="46" y="136" width="152" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="46" y="150" width="152" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="63" y1="136.75" x2="181" y2="136.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(56, 143) scale(0.83)">
+        <line x1="63" y1="150.75" x2="181" y2="150.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(56, 157) scale(0.83)">
           
           <circle cx="12" cy="12" r="9.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.4" />
           <path d="M 8.2 16.5 V 7.8 L 16.8 18.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           <line x1="15.8" y1="7.8" x2="15.8" y2="13.2" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
         
         </g>
-        <text x="81" y="157" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Next.js</text>
-        <circle cx="185" cy="153" r="2.8" fill="#FFFFFF" />
+        <text x="81" y="171" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Next.js</text>
+        <circle cx="185" cy="167" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="210" y="150" width="164" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="210" y="164" width="164" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="227" y1="150.75" x2="357" y2="150.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(220, 157) scale(0.83)">
+        <line x1="227" y1="164.75" x2="357" y2="164.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(220, 171) scale(0.83)">
           
           <path d="M 7.2 10.6 C 8 7.8 9.8 6.4 12.4 6.4 C 15.6 6.4 16.2 8.8 17.9 9.2 C 19.1 9.5 20.1 9.1 21 7.9 C 20.2 10.7 18.4 12.1 15.8 12.1 C 12.6 12.1 12 9.7 10.3 9.3 C 9.1 9 8.1 9.4 7.2 10.6 Z" fill="#38BDF8" />
           <path d="M 3 16 C 3.8 13.2 5.6 11.8 8.2 11.8 C 11.4 11.8 12 14.2 13.7 14.6 C 14.9 14.9 15.9 14.5 16.8 13.3 C 16 16.1 14.2 17.5 11.6 17.5 C 8.4 17.5 7.8 15.1 6.1 14.7 C 4.9 14.4 3.9 14.8 3 16 Z" fill="#7DD3FC" />
         
         </g>
-        <text x="245" y="171" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Tailwind CSS</text>
-        <circle cx="361" cy="167" r="2.8" fill="#FFFFFF" />
+        <text x="245" y="185" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Tailwind CSS</text>
+        <circle cx="361" cy="181" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="656" y="102" width="154" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="656" y="116" width="154" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="673" y1="102.75" x2="793" y2="102.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(666, 109) scale(0.83)">
+        <line x1="673" y1="116.75" x2="793" y2="116.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(666, 123) scale(0.83)">
           
           <polygon points="12,2.4 20.3,7.2 20.3,16.8 12,21.6 3.7,16.8 3.7,7.2" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-width="1.5" stroke-linejoin="round" />
           <polygon points="12,6.4 16.8,9.2 16.8,14.8 12,17.6 7.2,14.8 7.2,9.2" fill="none" stroke="#86EFAC" stroke-width="1.2" stroke-linejoin="round" />
           <circle cx="12" cy="12" r="2" fill="#4ADE80" />
         
         </g>
-        <text x="691" y="123" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Node.js</text>
-        <circle cx="797" cy="119" r="2.8" fill="#FFFFFF" />
+        <text x="691" y="137" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Node.js</text>
+        <circle cx="797" cy="133" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="820" y="88" width="156" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="820" y="102" width="156" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="837" y1="88.75" x2="959" y2="88.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(830, 95) scale(0.83)">
+        <line x1="837" y1="102.75" x2="959" y2="102.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(830, 109) scale(0.83)">
           
           <ellipse cx="12" cy="6.4" rx="7.6" ry="3.1" fill="#60A5FA" fill-opacity="0.24" stroke="#60A5FA" stroke-width="1.5" />
           <path d="M 4.4 6.4 V 17.6 C 4.4 19.3 7.8 20.7 12 20.7 C 16.2 20.7 19.6 19.3 19.6 17.6 V 6.4" fill="none" stroke="#60A5FA" stroke-width="1.5" />
@@ -217,29 +217,29 @@
           <circle cx="16.2" cy="10.2" r="1.2" fill="#E0F2FE" />
         
         </g>
-        <text x="855" y="109" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">PostgreSQL</text>
-        <circle cx="963" cy="105" r="2.8" fill="#FFFFFF" />
+        <text x="855" y="123" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">PostgreSQL</text>
+        <circle cx="963" cy="119" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="628" y="150" width="150" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="628" y="164" width="150" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="645" y1="150.75" x2="761" y2="150.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(638, 157) scale(0.83)">
+        <line x1="645" y1="164.75" x2="761" y2="164.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(638, 171) scale(0.83)">
           
           <circle cx="12" cy="12" r="9.4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="1.5" />
           <polygon points="13.2,5.4 7.4,13.2 11.8,13.2 10.6,18.8 16.8,10.8 12.2,10.8" fill="#34D399" />
         
         </g>
-        <text x="663" y="171" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">FastAPI</text>
-        <circle cx="765" cy="167" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="663" y="185" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">FastAPI</text>
+        <circle cx="765" cy="181" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="790" y="136" width="158" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="790" y="150" width="158" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="807" y1="136.75" x2="931" y2="136.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(800, 143) scale(0.83)">
+        <line x1="807" y1="150.75" x2="931" y2="150.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(800, 157) scale(0.83)">
           
           <polygon points="12,4.4 20.4,8.2 12,12 3.6,8.2" fill="#F43F5E" fill-opacity="0.32" stroke="#FB7185" stroke-width="1.3" stroke-linejoin="round" />
           <polyline points="3.6,12.2 12,16 20.4,12.2" fill="none" stroke="#F43F5E" stroke-width="1.5" stroke-linejoin="round" />
@@ -247,15 +247,15 @@
           <circle cx="12" cy="8.2" r="1.3" fill="#FFFFFF" />
         
         </g>
-        <text x="825" y="157" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Redis</text>
-        <circle cx="935" cy="153" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="825" y="171" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Redis</text>
+        <circle cx="935" cy="167" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="46" y="232" width="146" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="46" y="246" width="146" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="63" y1="232.75" x2="175" y2="232.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(56, 239) scale(0.83)">
+        <line x1="63" y1="246.75" x2="175" y2="246.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(56, 253) scale(0.83)">
           
           <path d="M 12 3.2 C 8.4 3.2 8.7 4.8 8.7 4.8 V 7.2 H 13.2 V 8.2 H 6.8 C 6.8 8.2 4 7.9 4 11.8 C 4 15.7 6.5 15.5 6.5 15.5 H 8 V 13.5 C 8 13.5 7.9 11 10.5 11 H 14.3 C 14.3 11 16.5 11 16.5 8.8 V 5.4 C 16.5 5.4 16.8 3.2 12 3.2 Z" fill="#38BDF8" fill-opacity="0.9" />
           <path d="M 12 20.8 C 15.6 20.8 15.3 19.2 15.3 19.2 V 16.8 H 10.8 V 15.8 H 17.2 C 17.2 15.8 20 16.1 20 12.2 C 20 8.3 17.5 8.5 17.5 8.5 H 16 V 10.5 C 16 10.5 16.1 13 13.5 13 H 9.7 C 9.7 13 7.5 13 7.5 15.2 V 18.6 C 7.5 18.6 7.2 20.8 12 20.8 Z" fill="#FACC15" fill-opacity="0.92" />
@@ -263,30 +263,30 @@
           <circle cx="13.8" cy="18.3" r="0.95" fill="#060B18" />
         
         </g>
-        <text x="81" y="253" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Python</text>
-        <circle cx="179" cy="249" r="2.8" fill="#FFFFFF" />
+        <text x="81" y="267" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Python</text>
+        <circle cx="179" cy="263" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="204" y="218" width="164" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="204" y="232" width="164" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="221" y1="218.75" x2="351" y2="218.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(214, 225) scale(0.83)">
+        <line x1="221" y1="232.75" x2="351" y2="232.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(214, 239) scale(0.83)">
           
           <path d="M 12 3.2 L 13.9 9.4 L 20.2 11.4 L 13.9 13.4 L 12 19.6 L 10.1 13.4 L 3.8 11.4 L 10.1 9.4 Z" fill="#C084FC" fill-opacity="0.28" stroke="#D8B4FE" stroke-width="1.35" stroke-linejoin="round" />
           <circle cx="18.2" cy="5.6" r="1.4" fill="#38BDF8" />
           <circle cx="5.8" cy="17.8" r="1.2" fill="#F59E0B" />
         
         </g>
-        <text x="239" y="239" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">LLM / RAG</text>
-        <circle cx="355" cy="235" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="239" y="253" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">LLM / RAG</text>
+        <circle cx="355" cy="249" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="24" y="282" width="152" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="24" y="296" width="152" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="41" y1="282.75" x2="159" y2="282.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(34, 289) scale(0.83)">
+        <line x1="41" y1="296.75" x2="159" y2="296.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(34, 303) scale(0.83)">
           
           <polygon points="12,3.4 19.6,7.6 19.6,16.4 12,20.6 4.4,16.4 4.4,7.6" fill="#A855F7" fill-opacity="0.16" stroke="#A855F7" stroke-width="1.4" stroke-linejoin="round" />
           <polyline points="4.4,7.6 12,11.8 19.6,7.6" fill="none" stroke="#C084FC" stroke-width="1.1" />
@@ -295,15 +295,15 @@
           <circle cx="16.4" cy="7.2" r="1.5" fill="#FFFFFF" />
         
         </g>
-        <text x="59" y="303" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">pgvector</text>
-        <circle cx="163" cy="299" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="59" y="317" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">pgvector</text>
+        <circle cx="163" cy="313" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="188" y="268" width="174" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="188" y="282" width="174" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="205" y1="268.75" x2="345" y2="268.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(198, 275) scale(0.83)">
+        <line x1="205" y1="282.75" x2="345" y2="282.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(198, 289) scale(0.83)">
           
           <rect x="8.5" y="3.2" width="7" height="4.8" rx="1.4" fill="#F59E0B" fill-opacity="0.26" stroke="#F59E0B" stroke-width="1.3" />
           <rect x="3" y="15.8" width="5.2" height="4.8" rx="1.2" fill="#F59E0B" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.2" />
@@ -312,15 +312,15 @@
           <path d="M 12 8 V 12 M 5.6 15.8 V 12 H 18.4 V 15.8 M 12 12 V 15.8" fill="none" stroke="#FDE68A" stroke-width="1.25" />
         
         </g>
-        <text x="223" y="289" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">System Design</text>
-        <circle cx="349" cy="285" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="223" y="303" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">System Design</text>
+        <circle cx="349" cy="299" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="626" y="218" width="154" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="626" y="232" width="154" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="643" y1="218.75" x2="763" y2="218.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(636, 225) scale(0.83)">
+        <line x1="643" y1="232.75" x2="763" y2="232.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(636, 239) scale(0.83)">
           
           <rect x="5.4" y="9.2" width="2.8" height="2.4" rx="0.4" fill="#7DD3FC" />
           <rect x="8.8" y="9.2" width="2.8" height="2.4" rx="0.4" fill="#38BDF8" />
@@ -331,30 +331,30 @@
           <circle cx="15.6" cy="15.4" r="0.9" fill="#FFFFFF" />
         
         </g>
-        <text x="661" y="239" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Docker</text>
-        <circle cx="767" cy="235" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
+        <text x="661" y="253" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Docker</text>
+        <circle cx="767" cy="249" r="2.8" fill="#FDBA74"><animate attributeName="opacity" values="1;0.32;1" dur="2.6s" repeatCount="indefinite" /></circle>
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="790" y="232" width="170" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="790" y="246" width="170" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="807" y1="232.75" x2="943" y2="232.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(800, 239) scale(0.83)">
+        <line x1="807" y1="246.75" x2="943" y2="246.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(800, 253) scale(0.83)">
           
           <circle cx="12" cy="12" r="9" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="38 10" />
           <polygon points="10,8.2 16.6,12 10,15.8" fill="#C7D2FE" />
           <circle cx="18.6" cy="6.6" r="1.7" fill="#38BDF8" />
         
         </g>
-        <text x="825" y="253" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">GitHub Actions</text>
-        <circle cx="947" cy="249" r="2.8" fill="#FFFFFF" />
+        <text x="825" y="267" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">GitHub Actions</text>
+        <circle cx="947" cy="263" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="640" y="268" width="166" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="640" y="282" width="166" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="657" y1="268.75" x2="789" y2="268.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(650, 275) scale(0.83)">
+        <line x1="657" y1="282.75" x2="789" y2="282.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(650, 289) scale(0.83)">
           
           <circle cx="7.5" cy="6.2" r="2.2" fill="#FB923C" />
           <circle cx="7.5" cy="17.8" r="2.2" fill="#FB923C" />
@@ -362,22 +362,22 @@
           <path d="M 7.5 8.4 V 15.6 M 7.5 14 C 7.5 11.6 16.8 12.6 16.8 12.4" fill="none" stroke="#FB923C" stroke-width="1.7" stroke-linecap="round" />
         
         </g>
-        <text x="675" y="289" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Linux / Git</text>
-        <circle cx="793" cy="285" r="2.8" fill="#FFFFFF" />
+        <text x="675" y="303" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Linux / Git</text>
+        <circle cx="793" cy="299" r="2.8" fill="#FFFFFF" />
       
 
         <g filter="url(#sg-dark-node-sh)">
-          <rect x="816" y="282" width="160" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
+          <rect x="816" y="296" width="160" height="34" rx="17" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1" />
         </g>
-        <line x1="833" y1="282.75" x2="959" y2="282.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
-        <g transform="translate(826, 289) scale(0.83)">
+        <line x1="833" y1="296.75" x2="959" y2="296.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.5" stroke-width="0.9" />
+        <g transform="translate(826, 303) scale(0.83)">
           
           <polygon points="12,4.4 20.4,19 3.6,19" fill="#F8FAFC" fill-opacity="0.92" />
           <polyline points="5.4,18.2 12,6.6 18.6,18.2" fill="none" stroke="#38BDF8" stroke-width="0.9" opacity="0.65" />
         
         </g>
-        <text x="851" y="303" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Vercel / Cloud</text>
-        <circle cx="963" cy="299" r="2.8" fill="#FFFFFF" />
+        <text x="851" y="317" class="sans" fill="#FFF7ED" font-size="11.8" font-weight="500">Vercel / Cloud</text>
+        <circle cx="963" cy="313" r="2.8" fill="#FFFFFF" />
       
   
 </svg>

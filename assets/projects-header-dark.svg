@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="72" viewBox="0 0 1000 72" role="img" aria-label="Selected Works Header — dark">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="84" viewBox="0 0 1000 84" role="img" aria-label="Selected Works Header — dark">
   <title>Selected Works Header — dark</title>
   <defs>
     
@@ -15,14 +15,14 @@
     .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   </style>
   
-    <circle cx="14" cy="18" r="2.9" fill="#FDBA74" />
-    <text x="25" y="21.5" fill="#B7B1C7" font-size="10.8" font-weight="600" letter-spacing="0.18em">03 · SELECTED WORKS</text>
-    <text x="10" y="54" class="serif" fill="#FFF7ED" font-size="31" font-style="italic" font-weight="600">Built Beneath the Horizon</text>
+    <circle cx="14" cy="18.5" r="2.9" fill="#FDBA74" />
+    <text x="25" y="22" fill="#B7B1C7" font-size="10.8" font-weight="600" letter-spacing="0.18em">03 · SELECTED WORKS</text>
+    <text x="10" y="66" class="serif" fill="#FFF7ED" font-size="31" font-style="italic" font-weight="600">Built Beneath the Horizon</text>
 
-    <!-- Minimal Frosted Progress Pill -->
-    <rect x="762" y="22" width="228" height="32" rx="16" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
-    <text x="778" y="41.5" fill="#FFF7ED" font-size="10.3" font-weight="600" letter-spacing="0.12em">4 / 6 UNLOCKED</text>
-    <rect x="892" y="35.5" width="86" height="5" rx="2.5" fill="rgba(255, 255, 255, 0.08)" />
-    <rect x="892" y="35.5" width="58" height="5" rx="2.5" fill="url(#ph-dark-grad)" />
+    <!-- Minimal Frosted Progress Pill (Centered Vertically With Block) -->
+    <rect x="762" y="28" width="228" height="32" rx="16" fill="rgba(22, 27, 46, 0.78)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+    <text x="778" y="47.5" fill="#FFF7ED" font-size="10.3" font-weight="600" letter-spacing="0.12em">4 / 6 UNLOCKED</text>
+    <rect x="892" y="41.5" width="86" height="5" rx="2.5" fill="rgba(255, 255, 255, 0.08)" />
+    <rect x="892" y="41.5" width="58" height="5" rx="2.5" fill="url(#ph-dark-grad)" />
   
 </svg>

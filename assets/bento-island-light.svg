@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86" role="img" aria-label="Live Commit &amp; Quest Bar — light">
-  <title>Live Commit &amp; Quest Bar — light</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="248" viewBox="0 0 372 248" role="img" aria-label="Live Commit &amp; Quest Pod — light">
+  <title>Live Commit &amp; Quest Pod — light</title>
   <defs>
     
     
@@ -22,7 +22,7 @@
       <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#121622" flood-opacity="0.08" />
     </filter>
     <clipPath id="is-light-clip">
-      <rect x="6" y="6" width="988" height="74" rx="16" />
+      <rect x="6" y="4" width="364" height="240" rx="16" />
     </clipPath>
   
     <linearGradient id="is-light-xp" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -30,7 +30,7 @@
       <stop offset="55%" stop-color="#BE185D" />
       <stop offset="100%" stop-color="#6D28D9" />
     </linearGradient>
-    <radialGradient id="is-light-pod-glow" cx="12%" cy="50%" r="48%">
+    <radialGradient id="is-light-pod-glow" cx="18%" cy="16%" r="65%">
       <stop offset="0%" stop-color="#059669" stop-opacity="0.1" />
       <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0" />
     </radialGradient>
@@ -44,42 +44,42 @@
   
     
     <g filter="url(#is-light-sh)">
-      <rect x="6" y="6" width="988" height="74" rx="18" fill="url(#is-light-bg)" />
+      <rect x="6" y="4" width="364" height="240" rx="16" fill="url(#is-light-bg)" />
     </g>
     <g clip-path="url(#is-light-clip)">
-      <rect x="6" y="6" width="988" height="74" fill="url(#is-light-aura)" />
+      <rect x="6" y="4" width="364" height="240" fill="url(#is-light-aura)" />
     </g>
-    <rect x="6" y="6" width="988" height="74" rx="18" fill="none" stroke="#D8D3C8" stroke-width="1" />
-    <line x1="24" y1="6.75" x2="976" y2="6.75" stroke="url(#is-light-rim)" stroke-width="1.25" stroke-linecap="round" />
+    <rect x="6" y="4" width="364" height="240" rx="16" fill="none" stroke="#D8D3C8" stroke-width="1" />
+    <line x1="22" y1="4.75" x2="354" y2="4.75" stroke="url(#is-light-rim)" stroke-width="1.25" stroke-linecap="round" />
   
     <g clip-path="url(#is-light-clip)">
-      <rect x="6" y="6" width="988" height="74" fill="url(#is-light-pod-glow)" />
+      <rect x="6" y="4" width="364" height="240" fill="url(#is-light-pod-glow)" />
     </g>
 
-    <!-- Left Side: Dynamic Island Status + Latest Commit -->
-    <rect x="26" y="18" width="182" height="22" rx="11" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="1" />
-    <circle cx="40" cy="29" r="3.4" fill="#059669">
+    <!-- Top Status Row (Cleanly Left-Aligned) -->
+    <rect x="24" y="19" width="184" height="24" rx="12" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="1" />
+    <circle cx="38" cy="31" r="3.4" fill="#059669">
       <animate attributeName="opacity" values="1;0.38;1" dur="2.4s" repeatCount="indefinite" />
     </circle>
-    <text x="51" y="32.5" fill="#14161D" font-size="9.8" font-weight="600" letter-spacing="0.12em">SIGNAL ONLINE · IST</text>
+    <text x="49" y="34.5" fill="#14161D" font-size="9.6" font-weight="600" letter-spacing="0.12em">SIGNAL ONLINE · IST</text>
 
-    <text x="220" y="32.5" fill="#757C8A" font-size="10" font-weight="600" letter-spacing="0.14em">LATEST COMMIT</text>
-    <text x="552" y="32.5" text-anchor="end" fill="#059669" font-size="10" font-weight="700" letter-spacing="0.1em">1D AGO</text>
+    <!-- Latest Commit Section: Inline Timestamp -->
+    <text x="24" y="70" fill="#757C8A" font-size="9.6" font-weight="600" letter-spacing="0.14em">LATEST COMMIT<tspan fill="#525866"> · </tspan><tspan fill="#059669" font-weight="700">ACTIVE</tspan></text>
+    <text x="24" y="92" fill="#C84B28" font-size="11.8" font-weight="600">saritbose/Nyz-OS</text>
+    <text x="24" y="113" class="sans" fill="#14161D" font-size="12.2" font-weight="400">feat(chaos): add 60fps rigid-body</text><text x="24" y="130" class="sans" fill="#14161D" font-size="12.2" font-weight="400">physics &amp; desktop daemon</text>
 
-    <text x="28" y="60" font-size="12.5" font-weight="600" fill="#C84B28">saritbose/Craftsy<tspan class="sans" fill="#757C8A" font-weight="400"> · </tspan><tspan class="sans" fill="#14161D" font-weight="400">Merge pull request #1 from saritbose/fix/update-deps</tspan></text>
+    <!-- Subtle Hairline Divider -->
+    <line x1="24" y1="152" x2="348" y2="152" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
 
-    <!-- Subtle Vertical Divider -->
-    <line x1="572" y1="18" x2="572" y2="68" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
+    <!-- Active Quest Section: LVL Pill Flush Right Next to % XP -->
+    <polygon points="30,164 32,168.8 36.8,170.8 32,172.8 30,177.6 28,172.8 23.2,170.8 28,168.8" fill="#C84B28" />
+    <text x="42" y="174.5" fill="#757C8A" font-size="9.6" font-weight="600" letter-spacing="0.14em">ACTIVE QUEST</text>
 
-    <!-- Right Side: Active Quest + Level + Segmented XP Bar -->
-    <polygon points="600,22 602,26.8 606.8,28.8 602,30.8 600,35.6 598,30.8 593.2,28.8 598,26.8" fill="#C84B28" />
-    <text x="613" y="32.5" fill="#757C8A" font-size="10" font-weight="600" letter-spacing="0.15em">ACTIVE QUEST</text>
+    <rect x="241" y="160.5" width="58" height="20" rx="10" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="1" />
+    <text x="270" y="174" text-anchor="middle" fill="#C84B28" font-size="9.4" font-weight="700" letter-spacing="0.09em">LVL 14</text>
+    <text x="348" y="174.5" text-anchor="end" fill="#525866" font-size="9.8" font-weight="600">35% XP</text>
 
-    <rect x="838" y="18" width="66" height="22" rx="11" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="1" />
-    <text x="871" y="32.5" text-anchor="middle" fill="#C84B28" font-size="10.2" font-weight="700" letter-spacing="0.1em">LVL 11</text>
-    <text x="970" y="32.5" text-anchor="end" fill="#525866" font-size="10" font-weight="600">8% XP</text>
-
-    <text x="594" y="53" class="sans" fill="#14161D" font-size="12.5" font-weight="500">Ship Flagship Full-Stack SaaS Walking Skeleton</text>
-    <rect x="594.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="625.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="657.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="688.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="720.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="752.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="783.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="815.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="846.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="878.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="910.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="941.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" />
+    <text x="24" y="202" class="sans" fill="#14161D" font-size="12" font-weight="500">Ship Flagship Full-Stack SaaS Walking Skeleton</text>
+    <rect x="24.0" y="221" width="23" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="51.4" y="221" width="23" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="78.7" y="221" width="23" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="106.1" y="221" width="23" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="133.4" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="160.8" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="188.2" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="215.5" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="242.9" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="270.2" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="297.6" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="325.0" y="221" width="23" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" />
   
 </svg>

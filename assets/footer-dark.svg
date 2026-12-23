@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="132" viewBox="0 0 1000 132" role="img" aria-label="Open Transmission Footer — dark">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86" role="img" aria-label="Open Transmission Footer — dark">
   <title>Open Transmission Footer — dark</title>
   <defs>
     
@@ -24,24 +24,24 @@
     .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   </style>
   
-    <line x1="16" y1="16" x2="984" y2="16" stroke="url(#ft-dark-line)" stroke-width="1" />
+    <line x1="16" y1="6" x2="984" y2="6" stroke="url(#ft-dark-line)" stroke-width="1" />
 
-    <circle cx="36" cy="48" r="2.9" fill="#34D399">
+    <circle cx="36" cy="26.5" r="2.9" fill="#34D399">
       <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite" />
     </circle>
-    <text x="48" y="51.8" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.18em">05 · OPEN TRANSMISSION</text>
-    <text x="32" y="90" class="serif" fill="#FFF7ED" font-size="22.5" font-style="italic" font-weight="600">Building software where craft meets systems.</text>
+    <text x="48" y="30" fill="#B7B1C7" font-size="10.5" font-weight="600" letter-spacing="0.18em">05 · OPEN TRANSMISSION</text>
+    <text x="32" y="66" class="serif" fill="#FFF7ED" font-size="22.5" font-style="italic" font-weight="600">Building software where craft meets systems.</text>
 
     
       <!-- Frosted Locked Resume Pill -->
-      <rect x="764" y="54" width="204" height="44" rx="22" fill="url(#ft-dark-cta-locked)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
-      <line x1="786" y1="54.75" x2="946" y2="54.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.2" stroke-width="0.9" />
-      <g transform="translate(794, 68.5)">
+      <rect x="764" y="32" width="204" height="40" rx="20" fill="url(#ft-dark-cta-locked)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+      <line x1="784" y1="32.75" x2="948" y2="32.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.2" stroke-width="0.9" />
+      <g transform="translate(794, 44.5)">
         <path d="M 3 7 V 4.4 A 3.5 3.5 0 0 1 10 4.4 V 7" fill="none" stroke="#B7B1C7" stroke-width="1.35" stroke-linecap="round" />
         <rect x="1.2" y="7" width="10.6" height="8" rx="2" fill="rgba(255, 255, 255, 0.06)" stroke="#B7B1C7" stroke-width="1.25" />
         <circle cx="6.5" cy="11" r="1.15" fill="#B7B1C7" />
       </g>
-      <text x="815" y="79.5" fill="#B7B1C7" font-size="9.8" font-weight="600" letter-spacing="0.1em">RESUME · LOCKED</text>
+      <text x="815" y="55.5" fill="#B7B1C7" font-size="9.8" font-weight="600" letter-spacing="0.1em">RESUME · LOCKED</text>
     
   
 </svg>

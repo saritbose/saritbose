@@ -66,11 +66,11 @@
     
         
         <text x="34" y="191" fill="#757C8A" font-size="9.5" font-weight="600" letter-spacing="0.18em">COMMITS</text>
-        <text x="34" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">124</text>
+        <text x="34" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">70</text>
       
         <line x1="154" y1="176" x2="154" y2="216" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
         <text x="172" y="191" fill="#757C8A" font-size="9.5" font-weight="600" letter-spacing="0.18em">STREAK</text>
-        <text x="172" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">5d</text>
+        <text x="172" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">0d</text>
       
         <line x1="292" y1="176" x2="292" y2="216" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
         <text x="310" y="191" fill="#757C8A" font-size="9.5" font-weight="600" letter-spacing="0.18em">STARS</text>
@@ -78,7 +78,7 @@
       
         <line x1="430" y1="176" x2="430" y2="216" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
         <text x="448" y="191" fill="#757C8A" font-size="9.5" font-weight="600" letter-spacing="0.18em">MERGED PRS</text>
-        <text x="448" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">2</text>
+        <text x="448" y="217" class="serif" fill="#14161D" font-size="28" font-weight="700" letter-spacing="0.02em">4</text>
       
   
 </svg>

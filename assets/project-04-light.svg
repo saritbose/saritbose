@@ -48,9 +48,9 @@
   
 
     <!-- Top Meta Row -->
-    <text x="22" y="33" fill="#757C8A" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT 04</text>
-    <circle cx="248" cy="29.5" r="2.8" fill="#6D28D9" />
-    <text x="298" y="33" text-anchor="end" fill="#525866" font-size="8.8" font-weight="600" letter-spacing="0.14em">SEALED</text>
+    <text x="22" y="33.5" fill="#757C8A" font-size="10.2" font-weight="600" letter-spacing="0.16em">SLOT 04</text>
+    <circle cx="244" cy="30" r="2.9" fill="#6D28D9" />
+    <text x="298" y="33.5" text-anchor="end" fill="#525866" font-size="10" font-weight="600" letter-spacing="0.12em">SEALED</text>
 
     
     <g clip-path="url(#vc-04-light-cov-clip)">
@@ -75,22 +75,22 @@
   
 
     <!-- Title and Copy -->
-    <text x="22" y="186" class="serif" fill="#14161D" font-size="23" font-weight="700" letter-spacing="0.03em">VECTORFORGE</text>
-    <text x="22" y="205" class="sans" fill="#525866" font-size="11.2" font-weight="500">Applied AI RAG Engine</text>
-    <text x="22" y="225" class="sans" fill="#525866" font-size="10.8" font-weight="400">Streaming hybrid RAG search API with</text><text x="22" y="240" class="sans" fill="#525866" font-size="10.8" font-weight="400">pgvector indexing &amp; latency evals.</text>
+    <text x="22" y="186" class="serif" fill="#14161D" font-size="24.5" font-weight="700" letter-spacing="0.025em">VECTORFORGE</text>
+    <text x="22" y="206" class="sans" fill="#525866" font-size="12.2" font-weight="500">Applied AI RAG Engine</text>
+    <text x="22" y="225" class="sans" fill="#525866" font-size="11.8" font-weight="400">Streaming hybrid RAG search API with pgvector</text><text x="22" y="241" class="sans" fill="#525866" font-size="11.8" font-weight="400">indexing &amp; latency evals.</text>
 
     
-      <rect x="22" y="254" width="62" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
-      <text x="53" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">FastAPI</text>
+      <rect x="22" y="253" width="66" height="22" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="55" y="267.5" text-anchor="middle" fill="#282C38" font-size="9.4" font-weight="500">FastAPI</text>
     
-      <rect x="90" y="254" width="68" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
-      <text x="124" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">pgvector</text>
+      <rect x="94" y="253" width="72" height="22" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="130" y="267.5" text-anchor="middle" fill="#282C38" font-size="9.4" font-weight="500">pgvector</text>
     
-      <rect x="164" y="254" width="56" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
-      <text x="192" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">Python</text>
+      <rect x="172" y="253" width="59" height="22" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="201.5" y="267.5" text-anchor="middle" fill="#282C38" font-size="9.4" font-weight="500">Python</text>
     
 
     <line x1="22" y1="288" x2="298" y2="288" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
-    <text x="22" y="309" fill="#C84B28" font-size="8.8" font-weight="600" letter-spacing="0.11em">SEALED · BENCHMARK &lt; 400MS P95</text>
+    <text x="22" y="310" fill="#C84B28" font-size="9.6" font-weight="600" letter-spacing="0.06em">SEALED · BENCHMARK &lt; 400MS P95</text>
   
 </svg>

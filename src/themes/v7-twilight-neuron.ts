@@ -374,7 +374,7 @@ function renderTechIconMarkup(name: string, p: Palette): string {
 }
 
 // ============================================================================
-// ROW 2A — EDITORIAL MANIFESTO & TELEMETRY PANEL (610 x 248)
+// ROW 2A — FULL-WIDTH EDITORIAL MANIFESTO & 2x2 METRICS (1000 x 176)
 // ============================================================================
 
 function renderManifestoPanel(
@@ -382,8 +382,8 @@ function renderManifestoPanel(
   mode: RenderMode,
   p: Palette,
 ): string {
-  const W = 610;
-  const H = 248;
+  const W = 1000;
+  const H = 176;
   const prefix = `mn-${p.tone}`;
   const modeLabel = mode === "endgame" ? "ENDGAME 99" : "LIVE HONEST";
   const metrics = [
@@ -395,15 +395,16 @@ function renderManifestoPanel(
 
   const metricsMarkup = metrics
     .map((m, i) => {
-      const mx = 34 + i * 138;
-      const divider =
-        i > 0
-          ? `<line x1="${mx - 18}" y1="176" x2="${mx - 18}" y2="216" stroke="${p.hairline}" stroke-width="1" />`
-          : "";
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const tx = 666 + col * 156;
+      const ty = 28 + row * 66;
+      const tw = 144;
+      const th = 54;
       return `
-        ${divider}
-        <text x="${mx}" y="191" fill="${p.inkSubtle}" font-size="9.5" font-weight="600" letter-spacing="0.18em">${esc(m.label)}</text>
-        <text x="${mx}" y="217" class="serif" fill="${p.ink}" font-size="28" font-weight="700" letter-spacing="0.02em">${esc(m.value)}</text>
+        <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="11" fill="${p.pillBg}" stroke="${p.hairline}" stroke-width="0.9" />
+        <text x="${tx + 14}" y="${ty + 19}" fill="${p.inkMuted}" font-size="10.2" font-weight="600" letter-spacing="0.14em">${esc(m.label)}</text>
+        <text x="${tx + 14}" y="${ty + 44}" class="serif" fill="${p.ink}" font-size="26" font-weight="700" letter-spacing="0.02em">${esc(m.value)}</text>
       `;
     })
     .join("");
@@ -415,25 +416,32 @@ function renderManifestoPanel(
       <stop offset="55%" stop-color="${p.coral}" />
       <stop offset="100%" stop-color="${p.violet}" />
     </linearGradient>
+    <linearGradient id="${prefix}-vdiv" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${p.topRimMid}" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="${p.topRimMid}" stop-opacity="${p.tone === "dark" ? 0.36 : 0.72}" />
+      <stop offset="100%" stop-color="${p.topRimMid}" stop-opacity="0.08" />
+    </linearGradient>
   `;
 
   const body = `
     ${renderGlassPanelChrome(p, prefix, W, H)}
 
-    <!-- Eyebrow and Mode Pill -->
-    <circle cx="38" cy="40" r="2.8" fill="${p.apricot}" />
-    <text x="48" y="43.5" fill="${p.inkMuted}" font-size="10" font-weight="600" letter-spacing="0.2em">01 · PHILOSOPHY</text>
+    <!-- Left Zone: Eyebrow + Mode Pill -->
+    <circle cx="38" cy="36" r="2.9" fill="${p.apricot}" />
+    <text x="49" y="39.5" fill="${p.inkMuted}" font-size="10.5" font-weight="600" letter-spacing="0.2em">01 · PHILOSOPHY</text>
 
-    <rect x="${W - 134}" y="27" width="102" height="23" rx="11.5" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
-    <text x="${W - 83}" y="42" text-anchor="middle" fill="${mode === "endgame" ? p.apricot : p.ink}" font-size="9" font-weight="600" letter-spacing="0.14em">${esc(modeLabel)}</text>
+    <rect x="502" y="24" width="112" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
+    <text x="558" y="39.5" text-anchor="middle" fill="${mode === "endgame" ? p.apricot : p.ink}" font-size="9.5" font-weight="600" letter-spacing="0.14em">${esc(modeLabel)}</text>
 
     <!-- Editorial Serif Manifesto -->
-    <text x="34" y="96" class="serif" fill="${p.ink}" font-size="30" font-weight="600" letter-spacing="0.01em">Engineering resilient web systems,</text>
-    <text x="34" y="132" class="serif" fill="url(#${prefix}-accent)" font-size="31" font-style="italic" font-weight="600" letter-spacing="0.01em">applied AI pipelines, and software</text>
-    <text x="34" y="160" class="sans" fill="${p.tone === "dark" ? "#DDD8EA" : "#3A3F4B"}" font-size="13" font-weight="400" letter-spacing="0.02em">crafted with physical weight, calm restraint, and zero noise.</text>
+    <text x="34" y="80" class="serif" fill="${p.ink}" font-size="25" font-weight="600" letter-spacing="0.01em">Engineering resilient web systems,</text>
+    <text x="34" y="110" class="serif" fill="url(#${prefix}-accent)" font-size="25.5" font-style="italic" font-weight="600" letter-spacing="0.01em">applied AI pipelines, and software</text>
+    <text x="34" y="139" class="sans" fill="${p.tone === "dark" ? "#DDD8EA" : "#3A3F4B"}" font-size="12.5" font-weight="400" letter-spacing="0.015em">crafted with physical weight, calm restraint, and zero noise.</text>
 
-    <!-- Bottom Hairline and 4 Metrics -->
-    <line x1="34" y1="173" x2="${W - 34}" y2="173" stroke="${p.hairline}" stroke-width="1" />
+    <!-- Vertical Liquid-Silver Divider -->
+    <line x1="640" y1="26" x2="640" y2="150" stroke="url(#${prefix}-vdiv)" stroke-width="1.1" />
+
+    <!-- Right Zone: 2x2 Elevated Metric Grid -->
     ${metricsMarkup}
   `;
 
@@ -441,7 +449,7 @@ function renderManifestoPanel(
 }
 
 // ============================================================================
-// ROW 2B — DYNAMIC ISLAND LIVE COMMIT & QUEST POD (372 x 248)
+// ROW 2B — FULL-WIDTH DYNAMIC ISLAND LIVE COMMIT & QUEST BAR (1000 x 86)
 // ============================================================================
 
 function renderIslandPod(
@@ -449,22 +457,24 @@ function renderIslandPod(
   telemetry: TelemetrySnapshot,
   p: Palette,
 ): string {
-  const W = 372;
-  const H = 248;
+  const W = 1000;
+  const H = 86;
   const prefix = `is-${p.tone}`;
 
-  const commitLines = wrapLines(telemetry.latestCommit.message, 34, 2);
-  const questLines = wrapLines(config.identity.currentQuest, 35, 2);
+  const repoText = telemetry.latestCommit.repo;
+  const maxMsgChars = Math.max(24, Math.min(58, 56 - Math.max(0, repoText.length - 14)));
+  const commitHeadline = wrapLines(telemetry.latestCommit.message, maxMsgChars, 1)[0] ?? telemetry.latestCommit.message;
+  const questLine = wrapLines(config.identity.currentQuest, 48, 1)[0] ?? config.identity.currentQuest;
 
-  // Segmented XP bar (10 segments)
-  const segCount = 10;
-  const segW = 24;
-  const segGap = 4.6;
+  // Segmented XP bar (12 segments across x=594..970)
+  const segCount = 12;
+  const segW = 27.5;
+  const segGap = 4.1;
   const filledSegs = Math.max(1, Math.round((telemetry.xpPercent / 100) * segCount));
   const xpSegs = Array.from({ length: segCount }, (_, i) => {
-    const sx = 28 + i * (segW + segGap);
+    const sx = 594 + i * (segW + segGap);
     const active = i < filledSegs;
-    return `<rect x="${sx.toFixed(1)}" y="214" width="${segW}" height="5.5" rx="2.75" fill="${active ? `url(#${prefix}-xp)` : p.trackStroke}" />`;
+    return `<rect x="${sx.toFixed(1)}" y="62.5" width="${segW}" height="5.5" rx="2.75" fill="${active ? `url(#${prefix}-xp)` : p.trackStroke}" />`;
   }).join("");
 
   const defs = `
@@ -474,7 +484,7 @@ function renderIslandPod(
       <stop offset="55%" stop-color="${p.coral}" />
       <stop offset="100%" stop-color="${p.violet}" />
     </linearGradient>
-    <radialGradient id="${prefix}-pod-glow" cx="18%" cy="18%" r="70%">
+    <radialGradient id="${prefix}-pod-glow" cx="12%" cy="50%" r="48%">
       <stop offset="0%" stop-color="${p.emerald}" stop-opacity="${p.tone === "dark" ? 0.16 : 0.1}" />
       <stop offset="100%" stop-color="${p.glassTop}" stop-opacity="0" />
     </radialGradient>
@@ -486,45 +496,34 @@ function renderIslandPod(
       <rect x="6" y="6" width="${W - 12}" height="${H - 12}" fill="url(#${prefix}-pod-glow)" />
     </g>
 
-    <!-- Dynamic Island Top Status Pill -->
-    <rect x="26" y="24" width="184" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
-    <circle cx="40" cy="36" r="3.4" fill="${p.emerald}">
+    <!-- Left Side: Dynamic Island Status + Latest Commit -->
+    <rect x="26" y="18" width="182" height="22" rx="11" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
+    <circle cx="40" cy="29" r="3.4" fill="${p.emerald}">
       <animate attributeName="opacity" values="1;0.38;1" dur="2.4s" repeatCount="indefinite" />
     </circle>
-    <text x="51" y="39.5" fill="${p.ink}" font-size="9" font-weight="600" letter-spacing="0.14em">SIGNAL ONLINE · IST</text>
+    <text x="51" y="32.5" fill="${p.ink}" font-size="9.8" font-weight="600" letter-spacing="0.12em">SIGNAL ONLINE · IST</text>
 
-    <rect x="${W - 88}" y="24" width="60" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
-    <text x="${W - 58}" y="39.5" text-anchor="middle" fill="${p.apricot}" font-size="9.5" font-weight="700" letter-spacing="0.12em">LVL ${telemetry.level}</text>
+    <text x="220" y="32.5" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.14em">LATEST COMMIT</text>
+    <text x="552" y="32.5" text-anchor="end" fill="${p.emerald}" font-size="10" font-weight="700" letter-spacing="0.1em">${esc(telemetry.latestCommit.when.toUpperCase())}</text>
 
-    <!-- Latest Commit Block -->
-    <text x="28" y="72" fill="${p.inkSubtle}" font-size="8.8" font-weight="600" letter-spacing="0.18em">LATEST COMMIT</text>
-    <text x="${W - 28}" y="72" text-anchor="end" fill="${p.emerald}" font-size="8.8" font-weight="600" letter-spacing="0.1em">${esc(telemetry.latestCommit.when.toUpperCase())}</text>
-    <text x="28" y="90" fill="${p.apricot}" font-size="11" font-weight="600">${esc(telemetry.latestCommit.repo)}</text>
-    ${commitLines
-      .map(
-        (ln, i) =>
-          `<text x="28" y="${109 + i * 16}" class="sans" fill="${p.ink}" font-size="12" font-weight="400">${esc(ln)}</text>`,
-      )
-      .join("")}
+    <text x="28" y="60" font-size="12.5" font-weight="600" fill="${p.apricot}">${esc(repoText)}<tspan class="sans" fill="${p.inkSubtle}" font-weight="400"> · </tspan><tspan class="sans" fill="${p.ink}" font-weight="400">${esc(commitHeadline)}</tspan></text>
 
-    <!-- Divider -->
-    <line x1="28" y1="138" x2="${W - 28}" y2="138" stroke="${p.hairline}" stroke-width="1" />
+    <!-- Subtle Vertical Divider -->
+    <line x1="572" y1="18" x2="572" y2="68" stroke="${p.hairline}" stroke-width="1" />
 
-    <!-- Active Quest Block -->
-    <polygon points="34,151 36.2,156.2 41.4,158.4 36.2,160.6 34,165.8 31.8,160.6 26.6,158.4 31.8,156.2" fill="${p.apricot}" />
-    <text x="48" y="162" fill="${p.inkSubtle}" font-size="8.8" font-weight="600" letter-spacing="0.18em">ACTIVE QUEST</text>
-    <text x="${W - 28}" y="162" text-anchor="end" fill="${p.inkMuted}" font-size="8.8" font-weight="600">${telemetry.xpPercent}% XP</text>
-    ${questLines
-      .map(
-        (ln, i) =>
-          `<text x="28" y="${182 + i * 15}" class="sans" fill="${p.ink}" font-size="12" font-weight="500">${esc(ln)}</text>`,
-      )
-      .join("")}
+    <!-- Right Side: Active Quest + Level + Segmented XP Bar -->
+    <polygon points="600,22 602,26.8 606.8,28.8 602,30.8 600,35.6 598,30.8 593.2,28.8 598,26.8" fill="${p.apricot}" />
+    <text x="613" y="32.5" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.15em">ACTIVE QUEST</text>
 
+    <rect x="838" y="18" width="66" height="22" rx="11" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="1" />
+    <text x="871" y="32.5" text-anchor="middle" fill="${p.apricot}" font-size="10.2" font-weight="700" letter-spacing="0.1em">LVL ${telemetry.level}</text>
+    <text x="970" y="32.5" text-anchor="end" fill="${p.inkMuted}" font-size="10" font-weight="600">${telemetry.xpPercent}% XP</text>
+
+    <text x="594" y="53" class="sans" fill="${p.ink}" font-size="12.5" font-weight="500">${esc(questLine)}</text>
     ${xpSegs}
   `;
 
-  return wrapSvgV7(W, H, `Live Commit & Quest Pod — ${p.tone}`, defs, body);
+  return wrapSvgV7(W, H, `Live Commit & Quest Bar — ${p.tone}`, defs, body);
 }
 
 // ============================================================================
@@ -548,28 +547,28 @@ function renderStackGalaxy(config: ProfileConfig, p: Palette): string {
   // Staggered orbital quadrant placements (zero overlap, 100% legible icons & labels)
   const slots: Record<string, NodeCoord[]> = {
     FRONTEND: [
-      { x: 24, y: 88, w: 156, groupIdx: 0 },
-      { x: 192, y: 102, w: 150, groupIdx: 0 },
+      { x: 24, y: 88, w: 158, groupIdx: 0 },
+      { x: 194, y: 102, w: 150, groupIdx: 0 },
       { x: 46, y: 136, w: 152, groupIdx: 0 },
-      { x: 210, y: 150, w: 162, groupIdx: 0 },
+      { x: 210, y: 150, w: 164, groupIdx: 0 },
     ],
     "BACKEND & DATA": [
-      { x: 658, y: 102, w: 152, groupIdx: 1 },
-      { x: 822, y: 88, w: 154, groupIdx: 1 },
+      { x: 656, y: 102, w: 154, groupIdx: 1 },
+      { x: 820, y: 88, w: 156, groupIdx: 1 },
       { x: 628, y: 150, w: 150, groupIdx: 1 },
       { x: 790, y: 136, w: 158, groupIdx: 1 },
     ],
     "AI & SYSTEMS": [
       { x: 46, y: 232, w: 146, groupIdx: 2 },
-      { x: 204, y: 218, w: 162, groupIdx: 2 },
+      { x: 204, y: 218, w: 164, groupIdx: 2 },
       { x: 24, y: 282, w: 152, groupIdx: 2 },
-      { x: 188, y: 268, w: 172, groupIdx: 2 },
+      { x: 188, y: 268, w: 174, groupIdx: 2 },
     ],
     "INFRA & WORKFLOW": [
-      { x: 628, y: 218, w: 152, groupIdx: 3 },
-      { x: 792, y: 232, w: 166, groupIdx: 3 },
-      { x: 642, y: 268, w: 164, groupIdx: 3 },
-      { x: 818, y: 282, w: 158, groupIdx: 3 },
+      { x: 626, y: 218, w: 154, groupIdx: 3 },
+      { x: 790, y: 232, w: 170, groupIdx: 3 },
+      { x: 640, y: 268, w: 166, groupIdx: 3 },
+      { x: 816, y: 282, w: 160, groupIdx: 3 },
     ],
   };
 
@@ -605,7 +604,7 @@ function renderStackGalaxy(config: ProfileConfig, p: Palette): string {
         const dur = (3.4 + gIdx * 0.6 + i * 0.4).toFixed(1);
         const begin = `${(gIdx * 0.55 + i * 0.3).toFixed(2)}s`;
         motionPaths.push(`
-          <circle r="2.6" fill="${accent}">
+          <circle r="2.6" fill="${accent}" opacity="0">
             <animateMotion dur="${dur}s" begin="${begin}" repeatCount="indefinite" path="${d}" />
             <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="${dur}s" begin="${begin}" repeatCount="indefinite" />
           </circle>
@@ -625,7 +624,7 @@ function renderStackGalaxy(config: ProfileConfig, p: Palette): string {
         <g transform="translate(${c.x + 10}, ${c.y + 7}) scale(0.83)">
           ${renderTechIconMarkup(item.name, p)}
         </g>
-        <text x="${c.x + 35}" y="${ncy + 3.5}" class="sans" fill="${p.ink}" font-size="11.2" font-weight="500">${esc(item.name)}</text>
+        <text x="${c.x + 35}" y="${ncy + 4}" class="sans" fill="${p.ink}" font-size="11.8" font-weight="500">${esc(item.name)}</text>
         ${statusDot}
       `);
     });
@@ -655,15 +654,15 @@ function renderStackGalaxy(config: ProfileConfig, p: Palette): string {
 
   const body = `
     <!-- Section Title Row (frameless) -->
-    <circle cx="28" cy="28" r="2.8" fill="${p.violet}" />
-    <text x="38" y="31.5" fill="${p.inkMuted}" font-size="10" font-weight="600" letter-spacing="0.2em">02 · SYSTEM TOPOLOGY</text>
+    <circle cx="28" cy="28" r="2.9" fill="${p.violet}" />
+    <text x="39" y="31.5" fill="${p.inkMuted}" font-size="10.8" font-weight="600" letter-spacing="0.18em">02 · SYSTEM TOPOLOGY</text>
     <text x="24" y="57" class="serif" fill="${p.ink}" font-size="27" font-style="italic" font-weight="600">Neural Stack Orbit</text>
 
     <!-- Legend Top Right -->
-    <circle cx="806" cy="30" r="3" fill="${p.tone === "dark" ? p.chromeB : p.ink}" />
-    <text x="816" y="33.5" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.14em">CORE</text>
-    <circle cx="878" cy="30" r="3" fill="${p.apricot}" />
-    <text x="888" y="33.5" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.14em">BUILDING</text>
+    <circle cx="788" cy="30" r="3" fill="${p.tone === "dark" ? p.chromeB : p.ink}" />
+    <text x="798" y="33.5" fill="${p.inkMuted}" font-size="10.5" font-weight="600" letter-spacing="0.13em">CORE</text>
+    <circle cx="868" cy="30" r="3" fill="${p.apricot}" />
+    <text x="878" y="33.5" fill="${p.inkMuted}" font-size="10.5" font-weight="600" letter-spacing="0.13em">BUILDING</text>
 
     <!-- Soft Atmospheric Core Halo -->
     <ellipse cx="${cx}" cy="${cy}" rx="280" ry="150" fill="url(#${prefix}-core-aura)" />
@@ -682,14 +681,14 @@ function renderStackGalaxy(config: ProfileConfig, p: Palette): string {
     <!-- Liquid-Chrome Core -->
     <circle cx="${cx}" cy="${cy}" r="50" fill="url(#${prefix}-chrome-orb)" stroke="${p.topRimMid}" stroke-width="1.4" />
     <circle cx="${cx}" cy="${cy}" r="42" fill="${p.tone === "dark" ? "#101526" : "#FAF8F4"}" fill-opacity="${p.tone === "dark" ? 0.86 : 0.90}" stroke="${p.border}" stroke-width="0.85" />
-    <text x="${cx}" y="${cy - 3}" text-anchor="middle" class="serif" fill="${p.ink}" font-size="18" font-weight="700" letter-spacing="0.14em">SARIT</text>
-    <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${p.apricot}" font-size="8.2" font-weight="600" letter-spacing="0.14em">· STACK</text>
+    <text x="${cx}" y="${cy - 3}" text-anchor="middle" class="serif" fill="${p.ink}" font-size="18.5" font-weight="700" letter-spacing="0.12em">SARIT</text>
+    <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${p.apricot}" font-size="9.6" font-weight="600" letter-spacing="0.12em">· STACK</text>
 
     <!-- Quadrant Labels -->
-    <text x="28" y="79" fill="${p.apricot}" font-size="9" font-weight="700" letter-spacing="0.2em">FRONTEND</text>
-    <text x="972" y="79" text-anchor="end" fill="${p.emerald}" font-size="9" font-weight="700" letter-spacing="0.2em">BACKEND &amp; DATA</text>
-    <text x="28" y="346" fill="${p.violet}" font-size="9" font-weight="700" letter-spacing="0.2em">AI &amp; SYSTEMS</text>
-    <text x="972" y="346" text-anchor="end" fill="${p.coral}" font-size="9" font-weight="700" letter-spacing="0.2em">INFRA &amp; WORKFLOW</text>
+    <text x="28" y="78" fill="${p.apricot}" font-size="10.4" font-weight="700" letter-spacing="0.16em">FRONTEND</text>
+    <text x="972" y="78" text-anchor="end" fill="${p.emerald}" font-size="10.4" font-weight="700" letter-spacing="0.16em">BACKEND &amp; DATA</text>
+    <text x="28" y="346" fill="${p.violet}" font-size="10.4" font-weight="700" letter-spacing="0.16em">AI &amp; SYSTEMS</text>
+    <text x="972" y="346" text-anchor="end" fill="${p.coral}" font-size="10.4" font-weight="700" letter-spacing="0.16em">INFRA &amp; WORKFLOW</text>
 
     <!-- 16 Frosted-Glass Orbital Nodes -->
     ${nodeMarkup.join("\n")}
@@ -723,13 +722,13 @@ function renderProjectsHeader(
   `;
 
   const body = `
-    <circle cx="14" cy="18" r="2.8" fill="${p.apricot}" />
-    <text x="25" y="21.5" fill="${p.inkMuted}" font-size="10" font-weight="600" letter-spacing="0.2em">03 · SELECTED WORKS</text>
+    <circle cx="14" cy="18" r="2.9" fill="${p.apricot}" />
+    <text x="25" y="21.5" fill="${p.inkMuted}" font-size="10.8" font-weight="600" letter-spacing="0.18em">03 · SELECTED WORKS</text>
     <text x="10" y="54" class="serif" fill="${p.ink}" font-size="31" font-style="italic" font-weight="600">Built Beneath the Horizon</text>
 
     <!-- Minimal Frosted Progress Pill -->
-    <rect x="${W - 224}" y="22" width="214" height="32" rx="16" fill="${p.glassNodeFill}" stroke="${p.border}" stroke-width="1" />
-    <text x="${W - 208}" y="41.5" fill="${p.ink}" font-size="9.5" font-weight="600" letter-spacing="0.14em">${unlockedCount} / ${totalCount} UNLOCKED</text>
+    <rect x="${W - 238}" y="22" width="228" height="32" rx="16" fill="${p.glassNodeFill}" stroke="${p.border}" stroke-width="1" />
+    <text x="${W - 222}" y="41.5" fill="${p.ink}" font-size="10.3" font-weight="600" letter-spacing="0.12em">${unlockedCount} / ${totalCount} UNLOCKED</text>
     <rect x="${W - 108}" y="35.5" width="${barW}" height="5" rx="2.5" fill="${p.trackStroke}" />
     <rect x="${W - 108}" y="35.5" width="${fillW}" height="5" rx="2.5" fill="url(#${prefix}-grad)" />
   `;
@@ -760,7 +759,7 @@ function renderUnlockedCoverArt(
       <circle cx="28" cy="20.5" r="2.3" fill="${p.coral}" />
       <circle cx="37" cy="20.5" r="2.3" fill="${p.apricot}" />
       <circle cx="46" cy="20.5" r="2.3" fill="${p.violet}" />
-      <text x="${w - 26}" y="23.2" text-anchor="end" fill="${p.inkSubtle}" font-size="6.8" font-weight="600" letter-spacing="0.12em">MARKET</text>
+      <text x="${w - 26}" y="23.5" text-anchor="end" fill="${p.inkSubtle}" font-size="7.8" font-weight="600" letter-spacing="0.1em">MARKET</text>
 
       <!-- Left brief listing tile -->
       <rect x="26" y="38" width="96" height="48" rx="7" fill="${p.pillBg}" stroke="${p.border}" stroke-width="0.85" />
@@ -809,8 +808,8 @@ function renderUnlockedCoverArt(
       <circle cx="30" cy="21" r="3" fill="${p.emerald}">
         <animate attributeName="opacity" values="1;0.35;1" dur="1.9s" repeatCount="indefinite" />
       </circle>
-      <text x="39" y="24" fill="${p.emerald}" font-size="7.2" font-weight="700" letter-spacing="0.14em">UP · 99.9%</text>
-      <text x="${w - 26}" y="24" text-anchor="end" fill="${p.inkSubtle}" font-size="6.8" font-weight="600" letter-spacing="0.1em">42MS AVG</text>
+      <text x="39" y="24.2" fill="${p.emerald}" font-size="8.2" font-weight="700" letter-spacing="0.12em">UP · 99.9%</text>
+      <text x="${w - 26}" y="24.2" text-anchor="end" fill="${p.inkSubtle}" font-size="7.8" font-weight="600" letter-spacing="0.08em">42MS AVG</text>
 
       <!-- Subtle oscilloscope guide grid -->
       <line x1="24" y1="46" x2="${w - 24}" y2="46" stroke="${p.hairline}" stroke-dasharray="2 4" stroke-width="0.7" />
@@ -994,16 +993,16 @@ function renderVerticalProjectCard(
   const H = 336;
   const prefix = `vc-${slot.slot}-${p.tone}`;
   const isLocked = slot.status === "LOCKED";
-  const descLines = wrapLines(slot.description, 42, 2);
+  const descLines = wrapLines(slot.description, 46, 2);
 
   const stackPills: string[] = [];
   let px = 22;
   for (const tag of slot.stack.slice(0, 3)) {
-    const pw = Math.round(tag.length * 6.3 + 18);
+    const pw = Math.round(tag.length * 6.8 + 18);
     if (px + pw > W - 22) break;
     stackPills.push(`
-      <rect x="${px}" y="254" width="${pw}" height="20" rx="6" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.9" />
-      <text x="${px + pw / 2}" y="267.5" text-anchor="middle" fill="${p.pillText}" font-size="8.6" font-weight="500">${esc(tag)}</text>
+      <rect x="${px}" y="253" width="${pw}" height="22" rx="6" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.9" />
+      <text x="${px + pw / 2}" y="267.5" text-anchor="middle" fill="${p.pillText}" font-size="9.4" font-weight="500">${esc(tag)}</text>
     `);
     px += pw + 6;
   }
@@ -1030,33 +1029,33 @@ function renderVerticalProjectCard(
     `;
 
   const starStr = String(slot.stars ?? 0);
-  const langX = Math.round(39 + starStr.length * 6.5 + 8);
+  const langX = Math.round(41 + starStr.length * 7.2 + 8);
   const footer = isLocked
-    ? `<text x="22" y="309" fill="${p.apricot}" font-size="8.8" font-weight="600" letter-spacing="0.11em">SEALED · ${esc(slot.unlockCondition ?? "IN PROGRESS")}</text>`
+    ? `<text x="22" y="310" fill="${p.apricot}" font-size="9.6" font-weight="600" letter-spacing="0.06em">SEALED · ${esc(slot.unlockCondition ?? "IN PROGRESS")}</text>`
     : `
-      ${inlineStarIcon(28, 305, p.apricot)}
-      <text x="39" y="309" fill="${p.ink}" font-size="9.5" font-weight="600">${esc(starStr)}</text>
-      <text x="${langX}" y="309" fill="${p.inkMuted}" font-size="9.5">· ${esc(slot.language ?? "TypeScript")}</text>
-      <text x="${W - 22}" y="309" text-anchor="end" fill="${p.apricot}" font-size="9" font-weight="600" letter-spacing="0.12em">INSPECT ↗</text>
+      ${inlineStarIcon(28, 305.5, p.apricot)}
+      <text x="41" y="310" fill="${p.ink}" font-size="10.5" font-weight="600">${esc(starStr)}</text>
+      <text x="${langX}" y="310" fill="${p.inkMuted}" font-size="10.5">· ${esc(slot.language ?? "TypeScript")}</text>
+      <text x="${W - 22}" y="310" text-anchor="end" fill="${p.apricot}" font-size="10" font-weight="600" letter-spacing="0.1em">INSPECT ↗</text>
     `;
 
   const body = `
     ${renderGlassPanelChrome(p, prefix, W, H)}
 
     <!-- Top Meta Row -->
-    <text x="22" y="33" fill="${p.inkSubtle}" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT ${esc(slot.slot)}</text>
-    <circle cx="${W - 72}" cy="29.5" r="2.8" fill="${isLocked ? p.violet : p.emerald}" />
-    <text x="${W - 22}" y="33" text-anchor="end" fill="${isLocked ? p.inkMuted : p.emerald}" font-size="8.8" font-weight="600" letter-spacing="0.14em">${isLocked ? "SEALED" : "LIVE"}</text>
+    <text x="22" y="33.5" fill="${p.inkSubtle}" font-size="10.2" font-weight="600" letter-spacing="0.16em">SLOT ${esc(slot.slot)}</text>
+    <circle cx="${W - 76}" cy="30" r="2.9" fill="${isLocked ? p.violet : p.emerald}" />
+    <text x="${W - 22}" y="33.5" text-anchor="end" fill="${isLocked ? p.inkMuted : p.emerald}" font-size="10" font-weight="600" letter-spacing="0.12em">${isLocked ? "SEALED" : "LIVE"}</text>
 
     ${cover}
 
     <!-- Title and Copy -->
-    <text x="22" y="186" class="serif" fill="${p.ink}" font-size="23" font-weight="700" letter-spacing="0.03em">${esc(slot.title)}</text>
-    <text x="22" y="205" class="sans" fill="${isLocked ? p.inkMuted : p.apricot}" font-size="11.2" font-weight="500">${esc(slot.subtitle)}</text>
+    <text x="22" y="186" class="serif" fill="${p.ink}" font-size="24.5" font-weight="700" letter-spacing="0.025em">${esc(slot.title)}</text>
+    <text x="22" y="206" class="sans" fill="${isLocked ? p.inkMuted : p.apricot}" font-size="12.2" font-weight="500">${esc(slot.subtitle)}</text>
     ${descLines
       .map(
         (ln, i) =>
-          `<text x="22" y="${225 + i * 15}" class="sans" fill="${p.inkMuted}" font-size="10.8" font-weight="400">${esc(ln)}</text>`,
+          `<text x="22" y="${225 + i * 16}" class="sans" fill="${p.inkMuted}" font-size="11.8" font-weight="400">${esc(ln)}</text>`,
       )
       .join("")}
 
@@ -1081,7 +1080,7 @@ function renderLandscapeProjectCard(
   const H = 236;
   const prefix = `lc-${slot.slot}-${p.tone}`;
   const isLocked = slot.status === "LOCKED";
-  const descLines = wrapLines(slot.description, 39, 2);
+  const descLines = wrapLines(slot.description, 46, 2);
 
   const covX = 20;
   const covY = 20;
@@ -1092,11 +1091,11 @@ function renderLandscapeProjectCard(
   const stackPills: string[] = [];
   let px = rx;
   for (const tag of slot.stack.slice(0, 3)) {
-    const pw = Math.round(tag.length * 6.2 + 16);
+    const pw = Math.round(tag.length * 6.8 + 18);
     if (px + pw > W - 20) break;
     stackPills.push(`
-      <rect x="${px}" y="158" width="${pw}" height="20" rx="6" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.9" />
-      <text x="${px + pw / 2}" y="171.5" text-anchor="middle" fill="${p.pillText}" font-size="8.6" font-weight="500">${esc(tag)}</text>
+      <rect x="${px}" y="156" width="${pw}" height="22" rx="6" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.9" />
+      <text x="${px + pw / 2}" y="170.5" text-anchor="middle" fill="${p.pillText}" font-size="9.4" font-weight="500">${esc(tag)}</text>
     `);
     px += pw + 6;
   }
@@ -1118,30 +1117,30 @@ function renderLandscapeProjectCard(
     `;
 
   const starStr = String(slot.stars ?? 0);
-  const langX = Math.round(rx + 17 + starStr.length * 6.5 + 8);
+  const langX = Math.round(rx + 19 + starStr.length * 7.2 + 8);
   const footer = isLocked
-    ? `<text x="${rx}" y="209" fill="${p.apricot}" font-size="8.8" font-weight="600" letter-spacing="0.1em">SEALED · ${esc(slot.unlockCondition ?? "IN PROGRESS")}</text>`
+    ? `<text x="${rx}" y="210" fill="${p.apricot}" font-size="9.6" font-weight="600" letter-spacing="0.06em">SEALED · ${esc(slot.unlockCondition ?? "IN PROGRESS")}</text>`
     : `
-      ${inlineStarIcon(rx + 6, 205, p.apricot)}
-      <text x="${rx + 17}" y="209" fill="${p.ink}" font-size="9.5" font-weight="600">${esc(starStr)}</text>
-      <text x="${langX}" y="209" fill="${p.inkMuted}" font-size="9.5">· ${esc(slot.language ?? "TypeScript")}</text>
-      <text x="${W - 22}" y="209" text-anchor="end" fill="${p.apricot}" font-size="9" font-weight="600" letter-spacing="0.12em">INSPECT ↗</text>
+      ${inlineStarIcon(rx + 6, 205.5, p.apricot)}
+      <text x="${rx + 19}" y="210" fill="${p.ink}" font-size="10.5" font-weight="600">${esc(starStr)}</text>
+      <text x="${langX}" y="210" fill="${p.inkMuted}" font-size="10.5">· ${esc(slot.language ?? "TypeScript")}</text>
+      <text x="${W - 22}" y="210" text-anchor="end" fill="${p.apricot}" font-size="10" font-weight="600" letter-spacing="0.1em">INSPECT ↗</text>
     `;
 
   const body = `
     ${renderGlassPanelChrome(p, prefix, W, H)}
     ${cover}
 
-    <text x="${rx}" y="42" fill="${p.inkSubtle}" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT ${esc(slot.slot)}</text>
-    <circle cx="${W - 72}" cy="38.5" r="2.8" fill="${isLocked ? p.violet : p.emerald}" />
-    <text x="${W - 22}" y="42" text-anchor="end" fill="${isLocked ? p.inkMuted : p.emerald}" font-size="8.8" font-weight="600" letter-spacing="0.14em">${isLocked ? "SEALED" : "LIVE"}</text>
+    <text x="${rx}" y="42.5" fill="${p.inkSubtle}" font-size="10.2" font-weight="600" letter-spacing="0.16em">SLOT ${esc(slot.slot)}</text>
+    <circle cx="${W - 76}" cy="39" r="2.9" fill="${isLocked ? p.violet : p.emerald}" />
+    <text x="${W - 22}" y="42.5" text-anchor="end" fill="${isLocked ? p.inkMuted : p.emerald}" font-size="10" font-weight="600" letter-spacing="0.12em">${isLocked ? "SEALED" : "LIVE"}</text>
 
-    <text x="${rx}" y="76" class="serif" fill="${p.ink}" font-size="25" font-weight="700" letter-spacing="0.02em">${esc(slot.title)}</text>
-    <text x="${rx}" y="97" class="sans" fill="${isLocked ? p.inkMuted : p.apricot}" font-size="11.5" font-weight="500">${esc(slot.subtitle)}</text>
+    <text x="${rx}" y="76" class="serif" fill="${p.ink}" font-size="26.5" font-weight="700" letter-spacing="0.02em">${esc(slot.title)}</text>
+    <text x="${rx}" y="98" class="sans" fill="${isLocked ? p.inkMuted : p.apricot}" font-size="12.5" font-weight="500">${esc(slot.subtitle)}</text>
     ${descLines
       .map(
         (ln, i) =>
-          `<text x="${rx}" y="${119 + i * 16}" class="sans" fill="${p.inkMuted}" font-size="11" font-weight="400">${esc(ln)}</text>`,
+          `<text x="${rx}" y="${120 + i * 16.5}" class="sans" fill="${p.inkMuted}" font-size="12" font-weight="400">${esc(ln)}</text>`,
       )
       .join("")}
 
@@ -1246,10 +1245,7 @@ function renderPulsarDial(
   }
 
   // Language shares (right frameless panel)
-  const langColors =
-    p.tone === "dark"
-      ? [p.apricot, p.violet, p.coral, p.emerald]
-      : [p.apricot, p.violet, p.coral, p.emerald];
+  const langColors = [p.apricot, p.violet, p.coral, p.emerald];
   const langBars = telemetry.languages
     .slice(0, 4)
     .map((lang, i) => {
@@ -1258,10 +1254,10 @@ function renderPulsarDial(
       const fw = Math.max(8, Math.round((lang.percent / 100) * bw));
       const col = langColors[i % langColors.length] ?? p.apricot;
       return `
-        <text x="720" y="${ly}" class="sans" fill="${p.ink}" font-size="11.5" font-weight="500">${esc(lang.name)}</text>
-        <text x="948" y="${ly}" text-anchor="end" fill="${p.inkMuted}" font-size="10" font-weight="600">${lang.percent}%</text>
-        <rect x="720" y="${ly + 8}" width="${bw}" height="4" rx="2" fill="${p.trackStroke}" />
-        <rect x="720" y="${ly + 8}" width="${fw}" height="4" rx="2" fill="${col}" />
+        <text x="720" y="${ly}" class="sans" fill="${p.ink}" font-size="12.5" font-weight="500">${esc(lang.name)}</text>
+        <text x="948" y="${ly}" text-anchor="end" fill="${p.inkMuted}" font-size="11.2" font-weight="600">${lang.percent}%</text>
+        <rect x="720" y="${ly + 8}" width="${bw}" height="4.5" rx="2.25" fill="${p.trackStroke}" />
+        <rect x="720" y="${ly + 8}" width="${fw}" height="4.5" rx="2.25" fill="${col}" />
       `;
     })
     .join("");
@@ -1270,11 +1266,11 @@ function renderPulsarDial(
   const legendColors = [p.ringIdle, p.ringLow, p.ringMid, p.ringHigh, p.ringPeak];
   const legendDots = legendColors
     .map(
-      (c, i) => `<circle cx="${96 + i * 16}" cy="291" r="${i === 4 ? 4.4 : 3.5}" fill="${c}" />`,
+      (c, i) => `<circle cx="${104 + i * 16}" cy="291" r="${i === 4 ? 4.4 : 3.5}" fill="${c}" />`,
     )
     .join("");
 
-  const lastCommitLines = wrapLines(telemetry.latestCommit.repo, 28, 1);
+  const lastCommitLines = wrapLines(telemetry.latestCommit.repo, 26, 1);
 
   const defs = `
     <radialGradient id="${prefix}-aura" cx="50%" cy="50%" r="50%">
@@ -1296,10 +1292,10 @@ function renderPulsarDial(
     <!-- Outer Compass Ring and Ticks -->
     <circle cx="${cx}" cy="${cy}" r="158" fill="none" stroke="${p.border}" stroke-width="0.9" />
     ${ticks}
-    <text x="${cx}" y="22" text-anchor="middle" fill="${p.inkSubtle}" font-size="8.2" font-weight="600" letter-spacing="0.16em">W01</text>
-    <text x="684" y="${cy + 3}" fill="${p.inkSubtle}" font-size="8.2" font-weight="600" letter-spacing="0.14em">W13</text>
-    <text x="${cx}" y="382" text-anchor="middle" fill="${p.inkSubtle}" font-size="8.2" font-weight="600" letter-spacing="0.16em">W26</text>
-    <text x="316" y="${cy + 3}" text-anchor="end" fill="${p.inkSubtle}" font-size="8.2" font-weight="600" letter-spacing="0.14em">W39</text>
+    <text x="${cx}" y="23" text-anchor="middle" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.14em">W01</text>
+    <text x="678" y="${cy + 3.5}" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.12em">W13</text>
+    <text x="${cx}" y="383" text-anchor="middle" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.14em">W26</text>
+    <text x="322" y="${cy + 3.5}" text-anchor="end" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.12em">W39</text>
 
     <!-- 7 Orbital Tracks + Synaptic Arcs + 364 Daily Star Nodes -->
     ${tracks}
@@ -1316,39 +1312,39 @@ function renderPulsarDial(
     <!-- Inner Luminous Core Readout -->
     <circle cx="${cx}" cy="${cy}" r="66" fill="${p.tone === "dark" ? "#11162B" : "#FAF8F4"}" fill-opacity="0.90" stroke="${p.border}" stroke-width="1.1" />
     <circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="${p.hairline}" stroke-width="0.75" />
-    <text x="${cx}" y="${cy - 3}" text-anchor="middle" class="serif" fill="${p.ink}" font-size="34" font-weight="700">${esc(telemetry.commitsYear.toLocaleString("en-US"))}</text>
-    <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${p.inkMuted}" font-size="8.4" font-weight="600" letter-spacing="0.18em">COMMITS · 52W</text>
-    <rect x="${cx - 42}" y="${cy + 24}" width="84" height="17" rx="8.5" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.8" />
-    <text x="${cx}" y="${cy + 35.5}" text-anchor="middle" fill="${p.apricot}" font-size="8" font-weight="700" letter-spacing="0.12em">${telemetry.currentStreak}D STREAK</text>
+    <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="serif" fill="${p.ink}" font-size="34" font-weight="700">${esc(telemetry.commitsYear.toLocaleString("en-US"))}</text>
+    <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.12em">COMMITS · 52W</text>
+    <rect x="${cx - 47}" y="${cy + 24}" width="94" height="19" rx="9.5" fill="${p.pillBg}" stroke="${p.pillStroke}" stroke-width="0.8" />
+    <text x="${cx}" y="${cy + 36.8}" text-anchor="middle" fill="${p.apricot}" font-size="9.2" font-weight="700" letter-spacing="0.1em">${telemetry.currentStreak}D STREAK</text>
 
     <!-- Left Astronomical Margin Panel (Frameless) -->
-    <circle cx="42" cy="70" r="2.8" fill="${p.apricot}" />
-    <text x="52" y="73.5" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.18em">04 · 52-WEEK PULSAR</text>
+    <circle cx="42" cy="70" r="2.9" fill="${p.apricot}" />
+    <text x="53" y="73.8" fill="${p.inkMuted}" font-size="10.8" font-weight="600" letter-spacing="0.16em">04 · 52-WEEK PULSAR</text>
     <text x="38" y="108" class="serif" fill="${p.ink}" font-size="30" font-style="italic" font-weight="600">Orbital Cadence</text>
-    <text x="38" y="131" class="sans" fill="${p.inkMuted}" font-size="11.5">364-day contribution field mapped</text>
-    <text x="38" y="148" class="sans" fill="${p.inkMuted}" font-size="11.5">across 52 azimuths &amp; 7 tracks.</text>
+    <text x="38" y="132" class="sans" fill="${p.inkMuted}" font-size="12.5">364-day contribution field mapped</text>
+    <text x="38" y="150" class="sans" fill="${p.inkMuted}" font-size="12.5">across 52 azimuths &amp; 7 tracks.</text>
 
     <line x1="38" y1="176" x2="262" y2="176" stroke="${p.hairline}" stroke-width="1" />
-    <text x="38" y="200" fill="${p.inkSubtle}" font-size="8.8" font-weight="600" letter-spacing="0.16em">PEAK DAY</text>
-    <text x="38" y="226" class="serif" fill="${p.ink}" font-size="27" font-weight="700">${maxCount} <tspan class="sans" font-size="11" fill="${p.inkMuted}">commits</tspan></text>
+    <text x="38" y="200" fill="${p.inkSubtle}" font-size="10.2" font-weight="600" letter-spacing="0.14em">PEAK DAY</text>
+    <text x="38" y="227" class="serif" fill="${p.ink}" font-size="27" font-weight="700">${maxCount} <tspan class="sans" font-size="11.5" fill="${p.inkMuted}">commits</tspan></text>
 
-    <text x="164" y="200" fill="${p.inkSubtle}" font-size="8.8" font-weight="600" letter-spacing="0.16em">ACTIVE DAYS</text>
-    <text x="164" y="226" class="serif" fill="${p.ink}" font-size="27" font-weight="700">${activeDays}<tspan class="sans" font-size="11" fill="${p.inkMuted}"> / 364</tspan></text>
+    <text x="166" y="200" fill="${p.inkSubtle}" font-size="10.2" font-weight="600" letter-spacing="0.14em">ACTIVE DAYS</text>
+    <text x="166" y="227" class="serif" fill="${p.ink}" font-size="27" font-weight="700">${activeDays}<tspan class="sans" font-size="11.5" fill="${p.inkMuted}"> / 364</tspan></text>
 
     <line x1="38" y1="254" x2="262" y2="254" stroke="${p.hairline}" stroke-width="1" />
-    <text x="38" y="294" fill="${p.inkSubtle}" font-size="8.5" font-weight="600" letter-spacing="0.14em">LOW</text>
+    <text x="38" y="294.5" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.12em">LOW</text>
     ${legendDots}
-    <text x="176" y="294" fill="${p.inkSubtle}" font-size="8.5" font-weight="600" letter-spacing="0.14em">PEAK</text>
+    <text x="184" y="294.5" fill="${p.inkSubtle}" font-size="10" font-weight="600" letter-spacing="0.12em">PEAK</text>
 
     <!-- Right Language and Last Signal Margin Panel (Frameless) -->
-    <circle cx="724" cy="70" r="2.8" fill="${p.violet}" />
-    <text x="734" y="73.5" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.18em">LANGUAGE SPECTRUM</text>
+    <circle cx="724" cy="70" r="2.9" fill="${p.violet}" />
+    <text x="735" y="73.8" fill="${p.inkMuted}" font-size="10.8" font-weight="600" letter-spacing="0.16em">LANGUAGE SPECTRUM</text>
     ${langBars}
 
     <line x1="720" y1="296" x2="948" y2="296" stroke="${p.hairline}" stroke-width="1" />
-    <text x="720" y="317" fill="${p.inkSubtle}" font-size="8.6" font-weight="600" letter-spacing="0.18em">LAST SIGNAL</text>
-    <text x="948" y="317" text-anchor="end" fill="${p.emerald}" font-size="8.6" font-weight="600">${esc(telemetry.latestCommit.when.toUpperCase())}</text>
-    <text x="720" y="336" fill="${p.apricot}" font-size="10.8" font-weight="600">${esc(lastCommitLines[0] ?? telemetry.latestCommit.repo)}</text>
+    <text x="720" y="317" fill="${p.inkSubtle}" font-size="10.2" font-weight="600" letter-spacing="0.14em">LAST SIGNAL</text>
+    <text x="948" y="317" text-anchor="end" fill="${p.emerald}" font-size="10.2" font-weight="600">${esc(telemetry.latestCommit.when.toUpperCase())}</text>
+    <text x="720" y="338" fill="${p.apricot}" font-size="12" font-weight="600">${esc(lastCommitLines[0] ?? telemetry.latestCommit.repo)}</text>
   `;
 
   return wrapSvgV7(W, H, `360° Celestial Pulsar Dial — ${p.tone}`, defs, body);
@@ -1392,27 +1388,27 @@ function renderFooter(config: ProfileConfig, p: Palette): string {
       <!-- Frosted Locked Resume Pill -->
       <rect x="${pillX}" y="${pillY}" width="${pillW}" height="${pillH}" rx="22" fill="url(#${prefix}-cta-locked)" stroke="${p.border}" stroke-width="1" />
       <line x1="${pillX + 22}" y1="${pillY + 0.75}" x2="${pillX + pillW - 22}" y2="${pillY + 0.75}" stroke="${p.topRimMid}" stroke-opacity="${p.tone === "dark" ? 0.20 : 0.65}" stroke-width="0.9" />
-      <g transform="translate(${pillX + 34}, ${pillY + 14.5})">
+      <g transform="translate(${pillX + 30}, ${pillY + 14.5})">
         <path d="M 3 7 V 4.4 A 3.5 3.5 0 0 1 10 4.4 V 7" fill="none" stroke="${p.inkMuted}" stroke-width="1.35" stroke-linecap="round" />
         <rect x="1.2" y="7" width="10.6" height="8" rx="2" fill="${p.pillBg}" stroke="${p.inkMuted}" stroke-width="1.25" />
         <circle cx="6.5" cy="11" r="1.15" fill="${p.inkMuted}" />
       </g>
-      <text x="${pillX + 54}" y="${pillY + 25.5}" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.12em">RESUME · LOCKED</text>
+      <text x="${pillX + 51}" y="${pillY + 25.5}" fill="${p.inkMuted}" font-size="9.8" font-weight="600" letter-spacing="0.1em">RESUME · LOCKED</text>
     `
     : `
       <!-- Frosted Liquid-Silver Resume CTA Pill -->
       <rect x="${pillX}" y="${pillY}" width="${pillW}" height="${pillH}" rx="22" fill="url(#${prefix}-cta)" stroke="${p.topRimMid}" stroke-width="1.15" />
       <line x1="${pillX + 22}" y1="${pillY + 0.75}" x2="${pillX + pillW - 22}" y2="${pillY + 0.75}" stroke="${p.topRimMid}" stroke-width="1.15" />
-      <text x="${pillX + pillW / 2}" y="${pillY + 25.5}" text-anchor="middle" fill="${p.apricot}" font-size="10.2" font-weight="700" letter-spacing="0.16em">RESUME ↗</text>
+      <text x="${pillX + pillW / 2}" y="${pillY + 25.5}" text-anchor="middle" fill="${p.apricot}" font-size="10.5" font-weight="700" letter-spacing="0.16em">RESUME ↗</text>
     `;
 
   const body = `
     <line x1="16" y1="16" x2="${W - 16}" y2="16" stroke="url(#${prefix}-line)" stroke-width="1" />
 
-    <circle cx="36" cy="48" r="2.8" fill="${p.emerald}">
+    <circle cx="36" cy="48" r="2.9" fill="${p.emerald}">
       <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite" />
     </circle>
-    <text x="47" y="51.5" fill="${p.inkMuted}" font-size="9.5" font-weight="600" letter-spacing="0.2em">05 · OPEN TRANSMISSION</text>
+    <text x="48" y="51.8" fill="${p.inkMuted}" font-size="10.5" font-weight="600" letter-spacing="0.18em">05 · OPEN TRANSMISSION</text>
     <text x="32" y="90" class="serif" fill="${p.ink}" font-size="22.5" font-style="italic" font-weight="600">Building software where craft meets systems.</text>
 
     ${ctaPill}
@@ -1422,7 +1418,7 @@ function renderFooter(config: ProfileConfig, p: Palette): string {
 }
 
 // ============================================================================
-// ROW 6B — BESPOKE FROSTED GLASS LINK PLATES (238 x 58)
+// ROW 6B — SPACIOUS 2x2 FROSTED GLASS LINK PLATES (486 x 74)
 // ============================================================================
 
 function renderLinkPlate(
@@ -1432,8 +1428,8 @@ function renderLinkPlate(
   p: Palette,
   locked = false,
 ): string {
-  const W = 238;
-  const H = 58;
+  const W = 486;
+  const H = 74;
   const prefix = `lk-${kind}-${p.tone}`;
 
   let iconSvg = "";
@@ -1441,43 +1437,43 @@ function renderLinkPlate(
   if (kind === "linkedin") {
     accent = p.tone === "dark" ? "#7DD3FC" : "#0369A1";
     iconSvg = `
-      <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="${accent}" stroke-width="1.5" />
-      <circle cx="8.3" cy="8.4" r="1.2" fill="${accent}" />
-      <line x1="8.3" y1="10.8" x2="8.3" y2="16" stroke="${accent}" stroke-width="1.6" stroke-linecap="round" />
-      <path d="M 11.8 16 V 10.8 M 11.8 12.6 C 12.4 10.8 16 10.8 16 13.1 V 16" fill="none" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" />
+      <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="${accent}" stroke-width="1.6" />
+      <circle cx="8.3" cy="8.4" r="1.25" fill="${accent}" />
+      <line x1="8.3" y1="10.8" x2="8.3" y2="16" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" />
+      <path d="M 11.8 16 V 10.8 M 11.8 12.6 C 12.4 10.8 16 10.8 16 13.1 V 16" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linecap="round" />
     `;
   } else if (kind === "email") {
     accent = p.apricot;
     iconSvg = `
-      <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="${accent}" stroke-width="1.5" />
-      <polyline points="4,7 12,13.2 20,7" fill="none" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="${accent}" stroke-width="1.6" />
+      <polyline points="4,7 12,13.2 20,7" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
     `;
   } else if (kind === "portfolio") {
     accent = locked ? p.inkMuted : p.coral;
     if (locked) {
       iconSvg = `
-        <circle cx="11" cy="11.5" r="7.5" fill="none" stroke="${accent}" stroke-width="1.35" stroke-opacity="0.82" />
-        <ellipse cx="11" cy="11.5" rx="3.4" ry="7.5" fill="none" stroke="${accent}" stroke-width="1.05" stroke-opacity="0.68" />
-        <line x1="3.8" y1="11.5" x2="18.2" y2="11.5" stroke="${accent}" stroke-width="1.05" stroke-opacity="0.68" />
+        <circle cx="11" cy="11.5" r="7.5" fill="none" stroke="${accent}" stroke-width="1.45" stroke-opacity="0.82" />
+        <ellipse cx="11" cy="11.5" rx="3.4" ry="7.5" fill="none" stroke="${accent}" stroke-width="1.1" stroke-opacity="0.68" />
+        <line x1="3.8" y1="11.5" x2="18.2" y2="11.5" stroke="${accent}" stroke-width="1.1" stroke-opacity="0.68" />
         <g transform="translate(13.5, 11.5)">
           <circle cx="4.5" cy="4.8" r="5.6" fill="${p.tone === "dark" ? "#151A2C" : "#F0ECE5"}" />
-          <path d="M 2.3 4.2 V 2.8 A 2.2 2.2 0 0 1 6.7 2.8 V 4.2" fill="none" stroke="${accent}" stroke-width="1.15" stroke-linecap="round" />
-          <rect x="1.2" y="4.2" width="6.6" height="5" rx="1.3" fill="${p.pillBg}" stroke="${accent}" stroke-width="1.1" />
+          <path d="M 2.3 4.2 V 2.8 A 2.2 2.2 0 0 1 6.7 2.8 V 4.2" fill="none" stroke="${accent}" stroke-width="1.2" stroke-linecap="round" />
+          <rect x="1.2" y="4.2" width="6.6" height="5" rx="1.3" fill="${p.pillBg}" stroke="${accent}" stroke-width="1.15" />
         </g>
       `;
     } else {
       iconSvg = `
-        <circle cx="12" cy="12" r="8.2" fill="none" stroke="${accent}" stroke-width="1.5" />
-        <ellipse cx="12" cy="12" rx="3.6" ry="8.2" fill="none" stroke="${accent}" stroke-width="1.15" />
-        <line x1="4" y1="12" x2="20" y2="12" stroke="${accent}" stroke-width="1.15" />
+        <circle cx="12" cy="12" r="8.2" fill="none" stroke="${accent}" stroke-width="1.6" />
+        <ellipse cx="12" cy="12" rx="3.6" ry="8.2" fill="none" stroke="${accent}" stroke-width="1.2" />
+        <line x1="4" y1="12" x2="20" y2="12" stroke="${accent}" stroke-width="1.2" />
       `;
     }
   } else {
     accent = p.violet;
     iconSvg = `
-      <polygon points="12,3.5 20,8 20,16 12,20.5 4,16 4,8" fill="none" stroke="${accent}" stroke-width="1.5" stroke-linejoin="round" />
-      <polyline points="4.5,8.2 12,12.4 19.5,8.2" fill="none" stroke="${accent}" stroke-width="1.2" />
-      <line x1="12" y1="12.4" x2="12" y2="20" stroke="${accent}" stroke-width="1.2" />
+      <polygon points="12,3.5 20,8 20,16 12,20.5 4,16 4,8" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linejoin="round" />
+      <polyline points="4.5,8.2 12,12.4 19.5,8.2" fill="none" stroke="${accent}" stroke-width="1.25" />
+      <line x1="12" y1="12.4" x2="12" y2="20" stroke="${accent}" stroke-width="1.25" />
     `;
   }
 
@@ -1486,22 +1482,26 @@ function renderLinkPlate(
       <stop offset="0%" stop-color="${locked ? (p.tone === "dark" ? "#1A2033" : "#F3F1EC") : p.glassTop}" stop-opacity="${locked ? (p.tone === "dark" ? 0.68 : 0.90) : (p.tone === "dark" ? 0.86 : 0.96)}" />
       <stop offset="100%" stop-color="${locked ? (p.tone === "dark" ? "#121726" : "#EAE6DE") : p.glassBottom}" stop-opacity="${locked ? (p.tone === "dark" ? 0.78 : 0.95) : (p.tone === "dark" ? 0.92 : 0.98)}" />
     </linearGradient>
-    <filter id="${prefix}-sh" x="-10%" y="-25%" width="120%" height="170%">
+    <filter id="${prefix}-sh" x="-8%" y="-25%" width="116%" height="165%">
       <feDropShadow dx="0" dy="${p.tone === "dark" ? 4 : 3}" stdDeviation="${p.tone === "dark" ? 6 : 4}" flood-color="${p.shadowColor}" flood-opacity="${locked ? (p.tone === "dark" ? 0.24 : 0.05) : (p.tone === "dark" ? 0.35 : 0.08)}" />
     </filter>
   `;
 
   const body = `
     <g filter="url(#${prefix}-sh)">
-      <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="12" fill="url(#${prefix}-bg)" stroke="${locked ? p.hairline : p.border}" stroke-width="1" />
+      <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="14" fill="url(#${prefix}-bg)" stroke="${locked ? p.hairline : p.border}" stroke-width="1" />
     </g>
-    <line x1="16" y1="4.75" x2="${W - 16}" y2="4.75" stroke="${p.topRimMid}" stroke-opacity="${locked ? (p.tone === "dark" ? 0.18 : 0.55) : (p.tone === "dark" ? 0.48 : 0.95)}" stroke-width="${locked ? 0.85 : 1}" />
-    <g transform="translate(15, 17)">
+    <line x1="18" y1="4.75" x2="${W - 18}" y2="4.75" stroke="${p.topRimMid}" stroke-opacity="${locked ? (p.tone === "dark" ? 0.18 : 0.55) : (p.tone === "dark" ? 0.48 : 0.95)}" stroke-width="${locked ? 0.85 : 1}" />
+
+    <!-- Spacious 42x42 Frosted Icon Well -->
+    <rect x="18" y="16" width="42" height="42" rx="11" fill="${p.pillBg}" stroke="${locked ? p.hairline : p.pillStroke}" stroke-width="0.9" />
+    <g transform="translate(27, 25)">
       ${iconSvg}
     </g>
-    <text x="50" y="27" fill="${locked ? p.inkMuted : p.ink}" font-size="10.2" font-weight="700" letter-spacing="0.14em">${esc(label)}</text>
-    <text x="50" y="42" class="${locked ? "" : "sans"}" fill="${locked ? p.inkSubtle : p.inkMuted}" font-size="${locked ? "8.2" : "10.2"}"${locked ? ' font-weight="600" letter-spacing="0.06em"' : ""}>${esc(sublabel)}</text>
-    ${locked ? "" : `<text x="${W - 17}" y="33" text-anchor="end" fill="${accent}" font-size="12" font-weight="700">↗</text>`}
+
+    <text x="76" y="33.5" fill="${locked ? p.inkMuted : p.ink}" font-size="13.5" font-weight="700" letter-spacing="0.14em">${esc(label)}</text>
+    <text x="76" y="51.5" class="${locked ? "" : "sans"}" fill="${locked ? p.inkSubtle : p.inkMuted}" font-size="${locked ? "10.2" : "11.5"}"${locked ? ' font-weight="600" letter-spacing="0.08em"' : ""}>${esc(sublabel)}</text>
+    ${locked ? "" : `<text x="${W - 26}" y="42.5" text-anchor="end" fill="${accent}" font-size="16" font-weight="700">↗</text>`}
   `;
 
   return wrapSvgV7(W, H, `${label} — ${p.tone}`, defs, body);
@@ -1690,29 +1690,31 @@ export const twilightNeuronTheme: ThemeCompiler = {
         : `<a href="${esc(s.repoUrl)}">${pic}</a>`;
     };
 
+    // Zero inter-tag whitespace prevents GitHub/mobile inline wrapping down to 320px
     const row4bHtml = [slot02, slot03, slot04]
       .filter((s): s is ProjectSlot => Boolean(s))
-      .map((s) => wrapProjectCard(s, "32.5%"))
-      .join(" ");
+      .map((s) => wrapProjectCard(s, "32%"))
+      .join("");
 
     const row4cHtml = [slot05, slot06]
       .filter((s): s is ProjectSlot => Boolean(s))
-      .map((s) => wrapProjectCard(s, "48.8%"))
-      .join(" ");
+      .map((s) => wrapProjectCard(s, "48.5%"))
+      .join("");
 
-    const linksRowHtml = linkSpecs
-      .map((lk) => {
-        const pic = pictureTag(
-          `./assets/links/${lk.kind}-dark.svg`,
-          `./assets/links/${lk.kind}-light.svg`,
-          "24.1%",
-          lk.label,
-        );
-        return lk.locked || !lk.href
-          ? pic
-          : `<a href="${esc(lk.href)}">${pic}</a>`;
-      })
-      .join(" ");
+    const wrapLinkPlate = (lk: (typeof linkSpecs)[number]): string => {
+      const pic = pictureTag(
+        `./assets/links/${lk.kind}-dark.svg`,
+        `./assets/links/${lk.kind}-light.svg`,
+        "48.5%",
+        lk.label,
+      );
+      return lk.locked || !lk.href
+        ? pic
+        : `<a href="${esc(lk.href)}">${pic}</a>`;
+    };
+
+    const linksRow1Html = linkSpecs.slice(0, 2).map(wrapLinkPlate).join("");
+    const linksRow2Html = linkSpecs.slice(2, 4).map(wrapLinkPlate).join("");
 
     const flagshipUrl =
       projects[0]?.repoUrl ?? "https://github.com/saritbose/Nyz-OS";
@@ -1731,7 +1733,7 @@ export const twilightNeuronTheme: ThemeCompiler = {
 
     const readme = `<p align="center">${pictureTag("./assets/hero-neuron-dark.webp", "./assets/hero-neuron-light.webp", "100%", "SARIT BOSE — Twilight Neuron Hero")}</p>
 
-<p align="center">${pictureTag("./assets/bento-manifesto-dark.svg", "./assets/bento-manifesto-light.svg", "61.5%", "Philosophy and Live Engineering Telemetry")} <a href="${esc(latestCommitUrl)}">${pictureTag("./assets/bento-island-dark.svg", "./assets/bento-island-light.svg", "37.5%", "Live Commit and Active Quest Pod")}</a></p>
+<p align="center">${pictureTag("./assets/bento-manifesto-dark.svg", "./assets/bento-manifesto-light.svg", "100%", "Philosophy and Live Engineering Telemetry")}<br/><a href="${esc(latestCommitUrl)}">${pictureTag("./assets/bento-island-dark.svg", "./assets/bento-island-light.svg", "100%", "Live Commit and Active Quest Bar")}</a></p>
 
 <p align="center">${pictureTag("./assets/stack-galaxy-dark.svg", "./assets/stack-galaxy-light.svg", "100%", "Neural Galaxy Stack Map")}</p>
 
@@ -1747,7 +1749,7 @@ export const twilightNeuronTheme: ThemeCompiler = {
 
 <p align="center">${footerHtml}</p>
 
-<p align="center">${linksRowHtml}</p>
+<p align="center">${linksRow1Html}<br/>${linksRow2Html}</p>
 
 <p align="center"><sub>Built with TypeScript, Three.js &amp; GitHub Actions</sub></p>
 `;

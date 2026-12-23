@@ -15,13 +15,13 @@
     .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   </style>
   
-    <circle cx="14" cy="18" r="2.8" fill="#C84B28" />
-    <text x="25" y="21.5" fill="#525866" font-size="10" font-weight="600" letter-spacing="0.2em">03 · SELECTED WORKS</text>
+    <circle cx="14" cy="18" r="2.9" fill="#C84B28" />
+    <text x="25" y="21.5" fill="#525866" font-size="10.8" font-weight="600" letter-spacing="0.18em">03 · SELECTED WORKS</text>
     <text x="10" y="54" class="serif" fill="#14161D" font-size="31" font-style="italic" font-weight="600">Built Beneath the Horizon</text>
 
     <!-- Minimal Frosted Progress Pill -->
-    <rect x="776" y="22" width="214" height="32" rx="16" fill="rgba(248, 246, 241, 0.94)" stroke="#D8D3C8" stroke-width="1" />
-    <text x="792" y="41.5" fill="#14161D" font-size="9.5" font-weight="600" letter-spacing="0.14em">4 / 6 UNLOCKED</text>
+    <rect x="762" y="22" width="228" height="32" rx="16" fill="rgba(248, 246, 241, 0.94)" stroke="#D8D3C8" stroke-width="1" />
+    <text x="778" y="41.5" fill="#14161D" font-size="10.3" font-weight="600" letter-spacing="0.12em">4 / 6 UNLOCKED</text>
     <rect x="892" y="35.5" width="86" height="5" rx="2.5" fill="rgba(20, 22, 29, 0.09)" />
     <rect x="892" y="35.5" width="58" height="5" rx="2.5" fill="url(#ph-light-grad)" />
   

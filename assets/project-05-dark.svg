@@ -68,25 +68,25 @@
     <rect x="20" y="20" width="166" height="196" rx="12" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
   
 
-    <text x="206" y="42" fill="#7F7A94" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT 05</text>
-    <circle cx="414" cy="38.5" r="2.8" fill="#C084FC" />
-    <text x="464" y="42" text-anchor="end" fill="#B7B1C7" font-size="8.8" font-weight="600" letter-spacing="0.14em">SEALED</text>
+    <text x="206" y="42.5" fill="#7F7A94" font-size="10.2" font-weight="600" letter-spacing="0.16em">SLOT 05</text>
+    <circle cx="410" cy="39" r="2.9" fill="#C084FC" />
+    <text x="464" y="42.5" text-anchor="end" fill="#B7B1C7" font-size="10" font-weight="600" letter-spacing="0.12em">SEALED</text>
 
-    <text x="206" y="76" class="serif" fill="#FFF7ED" font-size="25" font-weight="700" letter-spacing="0.02em">OSS MERGED</text>
-    <text x="206" y="97" class="sans" fill="#B7B1C7" font-size="11.5" font-weight="500">Open-Source Pull Requests</text>
-    <text x="206" y="119" class="sans" fill="#B7B1C7" font-size="11" font-weight="400">Verified bug fixes &amp; features merged</text><text x="206" y="135" class="sans" fill="#B7B1C7" font-size="11" font-weight="400">across active TypeScript and AI repos.</text>
+    <text x="206" y="76" class="serif" fill="#FFF7ED" font-size="26.5" font-weight="700" letter-spacing="0.02em">OSS MERGED</text>
+    <text x="206" y="98" class="sans" fill="#B7B1C7" font-size="12.5" font-weight="500">Open-Source Pull Requests</text>
+    <text x="206" y="120" class="sans" fill="#B7B1C7" font-size="12" font-weight="400">Verified bug fixes &amp; features merged across</text><text x="206" y="136.5" class="sans" fill="#B7B1C7" font-size="12" font-weight="400">active TypeScript and AI repos.</text>
 
     
-      <rect x="206" y="158" width="78" height="20" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
-      <text x="245" y="171.5" text-anchor="middle" fill="#E2E8F0" font-size="8.6" font-weight="500">TypeScript</text>
+      <rect x="206" y="156" width="86" height="22" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
+      <text x="249" y="170.5" text-anchor="middle" fill="#E2E8F0" font-size="9.4" font-weight="500">TypeScript</text>
     
-      <rect x="290" y="158" width="53" height="20" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
-      <text x="316.5" y="171.5" text-anchor="middle" fill="#E2E8F0" font-size="8.6" font-weight="500">Python</text>
+      <rect x="298" y="156" width="59" height="22" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
+      <text x="327.5" y="170.5" text-anchor="middle" fill="#E2E8F0" font-size="9.4" font-weight="500">Python</text>
     
-      <rect x="349" y="158" width="35" height="20" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
-      <text x="366.5" y="171.5" text-anchor="middle" fill="#E2E8F0" font-size="8.6" font-weight="500">Git</text>
+      <rect x="363" y="156" width="38" height="22" rx="6" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="0.9" />
+      <text x="382" y="170.5" text-anchor="middle" fill="#E2E8F0" font-size="9.4" font-weight="500">Git</text>
     
     <line x1="206" y1="190" x2="464" y2="190" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1" />
-    <text x="206" y="209" fill="#FDBA74" font-size="8.8" font-weight="600" letter-spacing="0.1em">SEALED · MERGE 3 REAL OSS PRS</text>
+    <text x="206" y="210" fill="#FDBA74" font-size="9.6" font-weight="600" letter-spacing="0.06em">SEALED · MERGE 3 REAL OSS PRS</text>
   
 </svg>

@@ -26,22 +26,22 @@
   
     <line x1="16" y1="16" x2="984" y2="16" stroke="url(#ft-light-line)" stroke-width="1" />
 
-    <circle cx="36" cy="48" r="2.8" fill="#059669">
+    <circle cx="36" cy="48" r="2.9" fill="#059669">
       <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite" />
     </circle>
-    <text x="47" y="51.5" fill="#525866" font-size="9.5" font-weight="600" letter-spacing="0.2em">05 · OPEN TRANSMISSION</text>
+    <text x="48" y="51.8" fill="#525866" font-size="10.5" font-weight="600" letter-spacing="0.18em">05 · OPEN TRANSMISSION</text>
     <text x="32" y="90" class="serif" fill="#14161D" font-size="22.5" font-style="italic" font-weight="600">Building software where craft meets systems.</text>
 
     
       <!-- Frosted Locked Resume Pill -->
       <rect x="764" y="54" width="204" height="44" rx="22" fill="url(#ft-light-cta-locked)" stroke="#D8D3C8" stroke-width="1" />
       <line x1="786" y1="54.75" x2="946" y2="54.75" stroke="rgba(255, 255, 255, 0.98)" stroke-opacity="0.65" stroke-width="0.9" />
-      <g transform="translate(798, 68.5)">
+      <g transform="translate(794, 68.5)">
         <path d="M 3 7 V 4.4 A 3.5 3.5 0 0 1 10 4.4 V 7" fill="none" stroke="#525866" stroke-width="1.35" stroke-linecap="round" />
         <rect x="1.2" y="7" width="10.6" height="8" rx="2" fill="rgba(255, 255, 255, 0.78)" stroke="#525866" stroke-width="1.25" />
         <circle cx="6.5" cy="11" r="1.15" fill="#525866" />
       </g>
-      <text x="818" y="79.5" fill="#525866" font-size="9.5" font-weight="600" letter-spacing="0.12em">RESUME · LOCKED</text>
+      <text x="815" y="79.5" fill="#525866" font-size="9.8" font-weight="600" letter-spacing="0.1em">RESUME · LOCKED</text>
     
   
 </svg>

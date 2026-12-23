@@ -64,9 +64,9 @@
     <text x="51" y="32.5" fill="#14161D" font-size="9.8" font-weight="600" letter-spacing="0.12em">SIGNAL ONLINE · IST</text>
 
     <text x="220" y="32.5" fill="#757C8A" font-size="10" font-weight="600" letter-spacing="0.14em">LATEST COMMIT</text>
-    <text x="552" y="32.5" text-anchor="end" fill="#059669" font-size="10" font-weight="700" letter-spacing="0.1em">ACTIVE</text>
+    <text x="552" y="32.5" text-anchor="end" fill="#059669" font-size="10" font-weight="700" letter-spacing="0.1em">1D AGO</text>
 
-    <text x="28" y="60" font-size="12.5" font-weight="600" fill="#C84B28">saritbose/Nyz-OS<tspan class="sans" fill="#757C8A" font-weight="400"> · </tspan><tspan class="sans" fill="#14161D" font-weight="400">feat(chaos): add 60fps rigid-body physics &amp; desktop…</tspan></text>
+    <text x="28" y="60" font-size="12.5" font-weight="600" fill="#C84B28">saritbose/Craftsy<tspan class="sans" fill="#757C8A" font-weight="400"> · </tspan><tspan class="sans" fill="#14161D" font-weight="400">Merge pull request #1 from saritbose/fix/update-deps</tspan></text>
 
     <!-- Subtle Vertical Divider -->
     <line x1="572" y1="18" x2="572" y2="68" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
@@ -76,10 +76,10 @@
     <text x="613" y="32.5" fill="#757C8A" font-size="10" font-weight="600" letter-spacing="0.15em">ACTIVE QUEST</text>
 
     <rect x="838" y="18" width="66" height="22" rx="11" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="1" />
-    <text x="871" y="32.5" text-anchor="middle" fill="#C84B28" font-size="10.2" font-weight="700" letter-spacing="0.1em">LVL 14</text>
-    <text x="970" y="32.5" text-anchor="end" fill="#525866" font-size="10" font-weight="600">35% XP</text>
+    <text x="871" y="32.5" text-anchor="middle" fill="#C84B28" font-size="10.2" font-weight="700" letter-spacing="0.1em">LVL 11</text>
+    <text x="970" y="32.5" text-anchor="end" fill="#525866" font-size="10" font-weight="600">8% XP</text>
 
     <text x="594" y="53" class="sans" fill="#14161D" font-size="12.5" font-weight="500">Ship Flagship Full-Stack SaaS Walking Skeleton</text>
-    <rect x="594.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="625.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="657.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="688.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="720.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="752.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="783.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="815.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="846.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="878.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="910.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="941.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" />
+    <rect x="594.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="url(#is-light-xp)" /><rect x="625.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="657.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="688.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="720.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="752.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="783.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="815.2" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="846.8" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="878.4" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="910.0" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" /><rect x="941.6" y="62.5" width="27.5" height="5.5" rx="2.75" fill="rgba(20, 22, 29, 0.09)" />
   
 </svg>

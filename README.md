@@ -1,72 +1,21 @@
-# Hi, I'm Sarit 👋
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-neuron-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-neuron-light.webp" /><img src="./assets/hero-neuron-dark.webp" width="100%" alt="SARIT BOSE — Twilight Neuron Hero" /></picture></p>
 
-Self-taught full-stack developer with a passion for building sleek, real-world apps using the MERN stack. On a journey of continuous learning and building awesome products.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-manifesto-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-manifesto-light.svg" /><img src="./assets/bento-manifesto-dark.svg" width="61.5%" alt="Philosophy and Live Engineering Telemetry" /></picture> <a href="https://github.com/saritbose/Nyz-OS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-island-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-island-light.svg" /><img src="./assets/bento-island-dark.svg" width="37.5%" alt="Live Commit and Active Quest Pod" /></picture></a></p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-galaxy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stack-galaxy-light.svg" /><img src="./assets/stack-galaxy-dark.svg" width="100%" alt="Neural Galaxy Stack Map" /></picture></p>
 
-## ⚙️ Tech I Use
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
-![Clerk](https://img.shields.io/badge/Clerk-F74C4C?style=for-the-badge&logo=clerk&logoColor=white)
-![Nodemailer](https://img.shields.io/badge/Nodemailer-0B3A53?style=for-the-badge&logo=gmail&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
-![ApexCharts](https://img.shields.io/badge/ApexCharts-FF4560?style=for-the-badge&logo=chartdotjs&logoColor=white)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects-header-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects-header-light.svg" /><img src="./assets/projects-header-dark.svg" width="100%" alt="Selected Works Header" /></picture></p>
 
----
+<p align="center"><a href="https://github.com/saritbose/Nyz-OS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nyz-spotlight-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/nyz-spotlight-light.webp" /><img src="./assets/nyz-spotlight-dark.webp" width="100%" alt="NYZ OS — Flagship Live Spotlight" /></picture></a></p>
 
-## 🚀 Current Project:
-### 🧑‍💼 Freelance Marketplace – Craftsy (MERN)
-A full-stack freelance marketplace built with the MERN stack.
-Features:
-- 🔐 User Authentication (JWT + bcrypt)
-- 🧑‍🎨 Client & Freelancer Dashboards
-- 📝 Profile Setup and Editing
-- 🎨 Responsive UI built with Tailwind CSS
-- 📂 Job Posting & Browsing
+<p align="center"><a href="https://github.com/saritbose/Craftsy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-02-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-02-light.svg" /><img src="./assets/project-02-dark.svg" width="32.5%" alt="CRAFTSY — Freelance Marketplace" /></picture></a> <a href="https://github.com/saritbose/UptimePulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-03-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-03-light.svg" /><img src="./assets/project-03-dark.svg" width="32.5%" alt="UPTIMEPULSE — Uptime &amp; Health Monitor" /></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-04-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-04-light.svg" /><img src="./assets/project-04-dark.svg" width="32.5%" alt="VECTORFORGE — Applied AI RAG Engine" /></picture></p>
 
-[🔗 View Repo](https://github.com/saritbose/Craftsy.git)  
-[🌐 Live Demo](https://craftsy.vercel.app/)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-05-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-05-light.svg" /><img src="./assets/project-05-dark.svg" width="48.8%" alt="OSS MERGED — Open-Source Pull Requests" /></picture> <a href="https://github.com/saritbose/saritbose"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-06-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-06-light.svg" /><img src="./assets/project-06-dark.svg" width="48.8%" alt="PROFILE FORGE — Pure-SVG Studio Compiler" /></picture></a></p>
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pulsar-dial-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pulsar-dial-light.svg" /><img src="./assets/pulsar-dial-dark.svg" width="100%" alt="360-Degree Celestial Pulsar Contribution Dial" /></picture></p>
 
-### 📡 Uptime Monitor – UptimePulse (MERN)
-A full-stack uptime monitoring SaaS to track website health in real-time.  
-Features:
-- 🔐 Auth via Clerk
-- 📊 Real-time Pinging, Status Logs & Response Times
-- 💥 Detects “Up”, “Slow”, or “Down” states
-- 📧 Email Alerts for Downtime (via Nodemailer)
-- 💳 Stripe-powered Subscription System
-- 📈 Charts for Logs & Performance (ApexCharts)
-- 📦 CRUD for Monitors, Interval Logic, Plan Limits
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" /><img src="./assets/footer-dark.svg" width="100%" alt="Open Transmission — Resume Locked" /></picture></p>
 
-[🔗 View Repo](https://github.com/saritbose/UptimePulse.git)  
-[🌐 Live Demo](https://uptimepulse.vercel.app/)
+<p align="center"><a href="https://www.linkedin.com/in/sarit-bose"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/links/linkedin-light.svg" /><img src="./assets/links/linkedin-dark.svg" width="24.1%" alt="LINKEDIN" /></picture></a> <a href="mailto:saritbose26@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/links/email-light.svg" /><img src="./assets/links/email-dark.svg" width="24.1%" alt="EMAIL" /></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/links/portfolio-light.svg" /><img src="./assets/links/portfolio-dark.svg" width="24.1%" alt="PORTFOLIO" /></picture> <a href="https://github.com/saritbose?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/repos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/links/repos-light.svg" /><img src="./assets/links/repos-dark.svg" width="24.1%" alt="ALL REPOS" /></picture></a></p>
 
----
-
-## 📈 Learning Goals
-- Clean code & best practices
-- Advanced backend architecture (scalability, performance)
-- Real-world app building and deployment
-
----
-
-## 📫 Connect With Me
-- 💼 [LinkedIn](https://www.linkedin.com/in/sarit-bose)
-- 🌍 [Instagram](https://www.instagram.com/saritbosee/)
-
----
-
-## 📊 GitHub Stats
-![Sarit’s GitHub Stats](https://github-readme-stats.vercel.app/api?username=saritbose&show_icons=true&theme=radical)
-
+<p align="center"><sub>Built with TypeScript, Three.js &amp; GitHub Actions</sub></p>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="336" viewBox="0 0 320 336" role="img" aria-label="UPTIMEPULSE — light">
+  <title>UPTIMEPULSE — light</title>
+  <defs>
+    
+    
+    <linearGradient id="vc-03-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#F2EFE8" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="vc-03-light-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.45)" />
+      <stop offset="38%" stop-color="rgba(255, 255, 255, 0.98)" />
+      <stop offset="76%" stop-color="rgba(217, 93, 57, 0.25)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.45)" />
+    </linearGradient>
+    <radialGradient id="vc-03-light-aura" cx="88%" cy="14%" r="65%">
+      <stop offset="0%" stop-color="#C84B28" stop-opacity="0.11" />
+      <stop offset="50%" stop-color="#6D28D9" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0" />
+    </radialGradient>
+    <filter id="vc-03-light-sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#121622" flood-opacity="0.08" />
+    </filter>
+    <clipPath id="vc-03-light-clip">
+      <rect x="6" y="6" width="308" height="324" rx="16" />
+    </clipPath>
+  
+    <clipPath id="vc-03-light-cov-clip">
+      <rect x="22" y="48" width="276" height="110" rx="12" />
+    </clipPath>
+  
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  </style>
+  
+    
+    <g filter="url(#vc-03-light-sh)">
+      <rect x="6" y="6" width="308" height="324" rx="16" fill="url(#vc-03-light-bg)" />
+    </g>
+    <g clip-path="url(#vc-03-light-clip)">
+      <rect x="6" y="6" width="308" height="324" fill="url(#vc-03-light-aura)" />
+    </g>
+    <rect x="6" y="6" width="308" height="324" rx="16" fill="none" stroke="#D8D3C8" stroke-width="1" />
+    <line x1="22" y1="6.75" x2="298" y2="6.75" stroke="url(#vc-03-light-rim)" stroke-width="1.25" stroke-linecap="round" />
+  
+
+    <!-- Top Meta Row -->
+    <text x="22" y="33" fill="#757C8A" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT 03</text>
+    <circle cx="248" cy="29.5" r="2.8" fill="#059669" />
+    <text x="298" y="33" text-anchor="end" fill="#059669" font-size="8.8" font-weight="600" letter-spacing="0.14em">LIVE</text>
+
+    
+      <rect x="22" y="48" width="276" height="110" rx="12" fill="rgba(255, 255, 255, 0.72)" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
+      <g transform="translate(22, 48)">
+        
+      <rect x="14" y="12" width="248" height="86" rx="10" fill="rgba(20,22,29,0.035)" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
+      <line x1="24" y1="30" x2="252" y2="30" stroke="rgba(20, 22, 29, 0.11)" stroke-width="0.9" />
+      <circle cx="30" cy="21" r="3" fill="#059669">
+        <animate attributeName="opacity" values="1;0.35;1" dur="1.9s" repeatCount="indefinite" />
+      </circle>
+      <text x="39" y="24" fill="#059669" font-size="7.2" font-weight="700" letter-spacing="0.14em">UP · 99.9%</text>
+      <text x="250" y="24" text-anchor="end" fill="#757C8A" font-size="6.8" font-weight="600" letter-spacing="0.1em">42MS AVG</text>
+
+      <!-- Subtle oscilloscope guide grid -->
+      <line x1="24" y1="46" x2="252" y2="46" stroke="rgba(20, 22, 29, 0.11)" stroke-dasharray="2 4" stroke-width="0.7" />
+      <line x1="24" y1="62" x2="252" y2="62" stroke="rgba(20, 22, 29, 0.11)" stroke-dasharray="2 4" stroke-width="0.7" />
+      <line x1="24" y1="78" x2="252" y2="78" stroke="rgba(20, 22, 29, 0.11)" stroke-width="0.7" />
+
+      <!-- Heartbeat area wash + waveform -->
+      <path d="M 24 62 L 66 62 L 78 62 L 88 44 L 99 76 L 111 35 L 122 68 L 132 58 L 146 62 L 178 62 L 188 50 L 198 70 L 208 62 L 252 62 L 252 82 L 24 82 Z" fill="#059669" fill-opacity="0.12" />
+      <path d="M 24 62 L 66 62 L 78 62 L 88 44 L 99 76 L 111 35 L 122 68 L 132 58 L 146 62 L 178 62 L 188 50 L 198 70 L 208 62 L 252 62" fill="none" stroke="#059669" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+
+      <!-- Animated telemetry beacon tracing ECG curve -->
+      <circle r="5.5" fill="#059669" fill-opacity="0.28">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M 24 62 L 66 62 L 78 62 L 88 44 L 99 76 L 111 35 L 122 68 L 132 58 L 146 62 L 178 62 L 188 50 L 198 70 L 208 62 L 252 62" />
+      </circle>
+      <circle r="2.7" fill="#059669">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M 24 62 L 66 62 L 78 62 L 88 44 L 99 76 L 111 35 L 122 68 L 132 58 L 146 62 L 178 62 L 188 50 L 198 70 L 208 62 L 252 62" />
+      </circle>
+
+      <!-- Uptime status strip -->
+      <rect x="26.0" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="38.6" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.56" /><rect x="51.2" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" /><rect x="63.8" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="76.4" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.56" /><rect x="89.0" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" /><rect x="101.6" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="114.2" y="85" width="7.2" height="6" rx="1.6" fill="#C84B28" fill-opacity="0.92" /><rect x="126.8" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" /><rect x="139.4" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="152.0" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.56" /><rect x="164.6" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" /><rect x="177.2" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="189.8" y="85" width="7.2" height="6" rx="1.6" fill="#C84B28" fill-opacity="0.92" /><rect x="202.4" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" /><rect x="215.0" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.42" /><rect x="227.6" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.56" /><rect x="240.2" y="85" width="7.2" height="6" rx="1.6" fill="#059669" fill-opacity="0.70" />
+    
+      </g>
+    
+
+    <!-- Title and Copy -->
+    <text x="22" y="186" class="serif" fill="#14161D" font-size="23" font-weight="700" letter-spacing="0.03em">UPTIMEPULSE</text>
+    <text x="22" y="205" class="sans" fill="#C84B28" font-size="11.2" font-weight="500">Uptime &amp; Health Monitor</text>
+    <text x="22" y="225" class="sans" fill="#525866" font-size="10.8" font-weight="400">Real-time URL monitoring SaaS with latency</text><text x="22" y="240" class="sans" fill="#525866" font-size="10.8" font-weight="400">charts, Clerk auth &amp; Stripe alerts.</text>
+
+    
+      <rect x="22" y="254" width="50" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="47" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">React</text>
+    
+      <rect x="78" y="254" width="62" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="109" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">Express</text>
+    
+      <rect x="146" y="254" width="56" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="174" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">Stripe</text>
+    
+
+    <line x1="22" y1="288" x2="298" y2="288" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
+    
+      <polygon points="28,299.8 29.55,303.4 33.4,303.7 30.45,306.2 31.4,310 28,307.95 24.6,310 25.55,306.2 22.6,303.7 26.45,303.4" fill="#C84B28" />
+      <text x="39" y="309" fill="#14161D" font-size="9.5" font-weight="600">2</text>
+      <text x="54" y="309" fill="#525866" font-size="9.5">· JavaScript</text>
+      <text x="298" y="309" text-anchor="end" fill="#C84B28" font-size="9" font-weight="600" letter-spacing="0.12em">INSPECT ↗</text>
+    
+  
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="72" viewBox="0 0 1000 72" role="img" aria-label="Selected Works Header — light">
+  <title>Selected Works Header — light</title>
+  <defs>
+    
+    <linearGradient id="ph-light-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C84B28" />
+      <stop offset="55%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+  
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  </style>
+  
+    <circle cx="14" cy="18" r="2.8" fill="#C84B28" />
+    <text x="25" y="21.5" fill="#525866" font-size="10" font-weight="600" letter-spacing="0.2em">03 · SELECTED WORKS</text>
+    <text x="10" y="54" class="serif" fill="#14161D" font-size="31" font-style="italic" font-weight="600">Built Beneath the Horizon</text>
+
+    <!-- Minimal Frosted Progress Pill -->
+    <rect x="776" y="22" width="214" height="32" rx="16" fill="rgba(248, 246, 241, 0.94)" stroke="#D8D3C8" stroke-width="1" />
+    <text x="792" y="41.5" fill="#14161D" font-size="9.5" font-weight="600" letter-spacing="0.14em">4 / 6 UNLOCKED</text>
+    <rect x="892" y="35.5" width="86" height="5" rx="2.5" fill="rgba(20, 22, 29, 0.09)" />
+    <rect x="892" y="35.5" width="58" height="5" rx="2.5" fill="url(#ph-light-grad)" />
+  
+</svg>

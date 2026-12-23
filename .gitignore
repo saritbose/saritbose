@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.render-tmp/
+desktop.ini
+.DS_Store

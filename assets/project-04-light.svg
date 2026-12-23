@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="336" viewBox="0 0 320 336" role="img" aria-label="VECTORFORGE — light">
+  <title>VECTORFORGE — light</title>
+  <defs>
+    
+    
+    <linearGradient id="vc-04-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#F2EFE8" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="vc-04-light-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.45)" />
+      <stop offset="38%" stop-color="rgba(255, 255, 255, 0.98)" />
+      <stop offset="76%" stop-color="rgba(217, 93, 57, 0.25)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.45)" />
+    </linearGradient>
+    <radialGradient id="vc-04-light-aura" cx="88%" cy="14%" r="65%">
+      <stop offset="0%" stop-color="#C84B28" stop-opacity="0.11" />
+      <stop offset="50%" stop-color="#6D28D9" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0" />
+    </radialGradient>
+    <filter id="vc-04-light-sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#121622" flood-opacity="0.08" />
+    </filter>
+    <clipPath id="vc-04-light-clip">
+      <rect x="6" y="6" width="308" height="324" rx="16" />
+    </clipPath>
+  
+    <clipPath id="vc-04-light-cov-clip">
+      <rect x="22" y="48" width="276" height="110" rx="12" />
+    </clipPath>
+  
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  </style>
+  
+    
+    <g filter="url(#vc-04-light-sh)">
+      <rect x="6" y="6" width="308" height="324" rx="16" fill="url(#vc-04-light-bg)" />
+    </g>
+    <g clip-path="url(#vc-04-light-clip)">
+      <rect x="6" y="6" width="308" height="324" fill="url(#vc-04-light-aura)" />
+    </g>
+    <rect x="6" y="6" width="308" height="324" rx="16" fill="none" stroke="#D8D3C8" stroke-width="1" />
+    <line x1="22" y1="6.75" x2="298" y2="6.75" stroke="url(#vc-04-light-rim)" stroke-width="1.25" stroke-linecap="round" />
+  
+
+    <!-- Top Meta Row -->
+    <text x="22" y="33" fill="#757C8A" font-size="9" font-weight="600" letter-spacing="0.18em">SLOT 04</text>
+    <circle cx="248" cy="29.5" r="2.8" fill="#6D28D9" />
+    <text x="298" y="33" text-anchor="end" fill="#525866" font-size="8.8" font-weight="600" letter-spacing="0.14em">SEALED</text>
+
+    
+    <g clip-path="url(#vc-04-light-cov-clip)">
+      <rect x="22" y="48" width="276" height="110" fill="#F3F0EA" />
+      <!-- Soft golden-violet aurora bleeding behind frosted glass -->
+      <ellipse cx="110.32000000000001" cy="87.6" rx="132.48" ry="61.60000000000001" fill="#C84B28" fill-opacity="0.22" />
+      <ellipse cx="220.72" cy="122.80000000000001" rx="143.52" ry="63.8" fill="#6D28D9" fill-opacity="0.2" />
+      <ellipse cx="173.8" cy="72.2" rx="93.84" ry="44" fill="#BE185D" fill-opacity="0.14" />
+      <!-- Frosted privacy veil -->
+      <rect x="22" y="48" width="276" height="110" fill="rgba(255,255,255,0.48)" />
+      <!-- Whisper-thin animated liquid-silver scan glint -->
+      <rect x="-38" y="48" width="54" height="110" fill="#FFFFFF" fill-opacity="0.42" transform="skewX(-18)">
+        <animate attributeName="x" values="-68;388" dur="4.8s" repeatCount="indefinite" />
+      </rect>
+      <!-- Sculpted crystal-chrome lock seal -->
+      <circle cx="160" cy="103" r="24" fill="rgba(255,255,255,0.82)" stroke="rgba(255, 255, 255, 0.98)" stroke-width="1.2" />
+      <path d="M 153.5 101 V 96 A 6.5 6.5 0 0 1 166.5 96 V 101" fill="none" stroke="#14161D" stroke-width="1.8" stroke-linecap="round" />
+      <rect x="151" y="101" width="18" height="13" rx="3" fill="#C84B28" fill-opacity="0.18" stroke="#14161D" stroke-width="1.4" />
+      <circle cx="160" cy="107.5" r="1.8" fill="#C84B28" />
+    </g>
+    <rect x="22" y="48" width="276" height="110" rx="12" fill="none" stroke="#D8D3C8" stroke-width="1" />
+  
+
+    <!-- Title and Copy -->
+    <text x="22" y="186" class="serif" fill="#14161D" font-size="23" font-weight="700" letter-spacing="0.03em">VECTORFORGE</text>
+    <text x="22" y="205" class="sans" fill="#525866" font-size="11.2" font-weight="500">Applied AI RAG Engine</text>
+    <text x="22" y="225" class="sans" fill="#525866" font-size="10.8" font-weight="400">Streaming hybrid RAG search API with</text><text x="22" y="240" class="sans" fill="#525866" font-size="10.8" font-weight="400">pgvector indexing &amp; latency evals.</text>
+
+    
+      <rect x="22" y="254" width="62" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="53" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">FastAPI</text>
+    
+      <rect x="90" y="254" width="68" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="124" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">pgvector</text>
+    
+      <rect x="164" y="254" width="56" height="20" rx="6" fill="rgba(255, 255, 255, 0.78)" stroke="rgba(20, 22, 29, 0.14)" stroke-width="0.9" />
+      <text x="192" y="267.5" text-anchor="middle" fill="#282C38" font-size="8.6" font-weight="500">Python</text>
+    
+
+    <line x1="22" y1="288" x2="298" y2="288" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
+    <text x="22" y="309" fill="#C84B28" font-size="8.8" font-weight="600" letter-spacing="0.11em">SEALED · BENCHMARK &lt; 400MS P95</text>
+  
+</svg>

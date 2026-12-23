@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="58" viewBox="0 0 238 58" role="img" aria-label="ALL REPOS — dark">
+  <title>ALL REPOS — dark</title>
+  <defs>
+    
+    <linearGradient id="lk-repos-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191E34" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#101526" stop-opacity="0.92" />
+    </linearGradient>
+    <filter id="lk-repos-dark-sh" x="-10%" y="-25%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#02040A" flood-opacity="0.35" />
+    </filter>
+  
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  </style>
+  
+    <g filter="url(#lk-repos-dark-sh)">
+      <rect x="4" y="4" width="230" height="50" rx="12" fill="url(#lk-repos-dark-bg)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+    </g>
+    <line x1="16" y1="4.75" x2="222" y2="4.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.48" stroke-width="1" />
+    <g transform="translate(15, 17)">
+      
+      <polygon points="12,3.5 20,8 20,16 12,20.5 4,16 4,8" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-linejoin="round" />
+      <polyline points="4.5,8.2 12,12.4 19.5,8.2" fill="none" stroke="#C084FC" stroke-width="1.2" />
+      <line x1="12" y1="12.4" x2="12" y2="20" stroke="#C084FC" stroke-width="1.2" />
+    
+    </g>
+    <text x="50" y="27" fill="#FFF7ED" font-size="10.2" font-weight="700" letter-spacing="0.14em">ALL REPOS</text>
+    <text x="50" y="42" class="sans" fill="#B7B1C7" font-size="10.2">github.com/saritbose</text>
+    <text x="221" y="33" text-anchor="end" fill="#C084FC" font-size="12" font-weight="700">↗</text>
+  
+</svg>

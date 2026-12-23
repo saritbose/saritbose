@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1000, height=475" />
+    <title>Twilight Neuron Hero</title>
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-700-italic.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-500-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-700-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("/fonts/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2")
+          format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1000px;
+        height: 475px;
+        overflow: hidden;
+        background: #0d1117;
+      }
+      canvas#out {
+        display: block;
+        width: 1000px;
+        height: 475px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="out" width="1000" height="475"></canvas>
+
+    <script type="module">
+      import * as THREE from "/three.module.js";
+
+      const W = 1000;
+      const H = 475;
+      const params = new URLSearchParams(window.location.search);
+      const isLight = params.get("variant") === "light";
+      const EDGE_HEX = isLight ? "#FFFFFF" : "#0D1117";
+      const EDGE_RGB = isLight ? [255, 255, 255] : [13, 17, 23];
+
+      document.documentElement.style.background = EDGE_HEX;
+      document.body.style.background = EDGE_HEX;
+
+      const outCanvas = document.getElementById("out");
+      const ctx = outCanvas.getContext("2d", { willReadFrequently: true });
+
+      // 1. Offscreen WebGL renderer (sky + ocean pass)
+      const bgCanvas = document.createElement("canvas");
+      bgCanvas.width = W;
+      bgCanvas.height = H;
+      const bgRenderer = new THREE.WebGLRenderer({
+        canvas: bgCanvas,
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: true,
+      });
+      bgRenderer.setSize(W, H, false);
+      bgRenderer.setPixelRatio(1);
+
+      const bgScene = new THREE.Scene();
+      const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      const bgUniforms = {
+        uRes: { value: new THREE.Vector2(W, H) },
+        uPhase: { value: 0.0 },
+        uLight: { value: isLight ? 1.0 : 0.0 },
+      };
+
+      const bgMat = new THREE.ShaderMaterial({
+        uniforms: bgUniforms,
+        depthTest: false,
+        depthWrite: false,
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy, 0.0, 1.0);
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          precision highp float;
+          varying vec2 vUv;
+          uniform vec2 uRes;
+          uniform float uPhase;
+          uniform float uLight;
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+              mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+            for (int i = 0; i < 5; i++) {
+              v += a * vnoise(p);
+              p = rot * p * 2.04 + vec2(17.1, 9.2);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          // Strictly 2pi-periodic drifting cloud field
+          float periodicCloud(vec2 uv, float horizonY, float phase) {
+            float h = max(0.015, uv.y - horizonY);
+            // Perspective stretch over the sky dome
+            vec2 p = vec2((uv.x - 0.64) / (h + 0.16) * 0.92, log(h + 0.08) * 1.45);
+            vec2 d1 = vec2(cos(phase) * 0.42, sin(phase) * 0.22);
+            vec2 d2 = vec2(cos(phase + 1.85) * 0.26, -sin(phase + 1.85) * 0.18);
+            float warp = fbm(p * 0.82 + d1 * 0.9);
+            float c = fbm(p * 1.32 + vec2(warp * 1.35, -warp * 0.55) + d2);
+            float wisps = fbm(p * 2.6 + d1 * 1.6);
+            return smoothstep(0.41, 0.84, c * 0.78 + wisps * 0.26);
+          }
+
+          vec3 skyColor(vec2 uv, float phase, float isL) {
+            float horizonY = 0.305;
+            vec2 sunPos = vec2(0.675, horizonY + 0.095);
+            float aspect = uRes.x / uRes.y;
+            vec2 dSun = vec2((uv.x - sunPos.x) * aspect, uv.y - sunPos.y);
+            float sunDist = length(dSun);
+
+            float t = clamp((uv.y - horizonY) / (1.0 - horizonY), 0.0, 1.0);
+
+            // Base twilight vs golden morning zenith gradient
+            vec3 dZenith = vec3(0.051, 0.067, 0.102); // #0d111a
+            vec3 dMid    = vec3(0.141, 0.098, 0.255); // deep twilight plum
+            vec3 dHaze   = vec3(0.48, 0.21, 0.34);    // dusk coral-rose
+            vec3 dLow    = vec3(0.95, 0.56, 0.36);    // sunset apricot
+
+            vec3 lZenith = vec3(1.00, 1.00, 1.00);    // pure gallery white
+            vec3 lMid    = vec3(0.92, 0.90, 0.96);    // opal lavender mist
+            vec3 lHaze   = vec3(0.99, 0.87, 0.82);    // sunlit rose mist
+            vec3 lLow    = vec3(1.00, 0.80, 0.67);    // golden peach dawn
+
+            vec3 zenith = mix(dZenith, lZenith, isL);
+            vec3 mid    = mix(dMid, lMid, isL);
+            vec3 haze   = mix(dHaze, lHaze, isL);
+            vec3 low    = mix(dLow, lLow, isL);
+
+            vec3 col = mix(low, haze, smoothstep(0.0, 0.24, t));
+            col = mix(col, mid, smoothstep(0.14, 0.56, t));
+            col = mix(col, zenith, smoothstep(0.44, 0.96, t));
+
+            // Focused sunset/dawn corona behind the neuron ring
+            float corona = exp(-sunDist * 2.1);
+            float coreGlow = exp(-sunDist * 5.2);
+            if (isL < 0.5) {
+              col += vec3(0.95, 0.45, 0.36) * corona * 0.42;
+              col += vec3(1.00, 0.78, 0.56) * coreGlow * 0.58;
+              col += vec3(0.55, 0.32, 0.82) * exp(-length(vec2((uv.x - 0.56) * aspect, uv.y - 0.48)) * 2.4) * 0.22;
+            } else {
+              col = mix(col, vec3(1.00, 0.85, 0.72), corona * 0.44);
+              col = mix(col, vec3(1.00, 0.95, 0.89), coreGlow * 0.55);
+              col = mix(col, vec3(0.89, 0.84, 0.96), exp(-length(vec2((uv.x - 0.48) * aspect, uv.y - 0.52)) * 2.3) * 0.32);
+            }
+
+            // Layered backlit clouds
+            if (uv.y > horizonY) {
+              float c1 = periodicCloud(uv, horizonY, phase);
+              float c2 = periodicCloud(uv + vec2(0.015, 0.028), horizonY, phase);
+              float rim = clamp((c1 - c2) * 3.8 + exp(-sunDist * 2.8) * 0.9, 0.0, 1.0);
+              float bandMask = smoothstep(0.0, 0.09, t) * (1.0 - smoothstep(0.56, 0.96, t));
+              float cAmt = c1 * bandMask;
+
+              if (isL < 0.5) {
+                vec3 cloudShadow = vec3(0.09, 0.08, 0.17);
+                vec3 cloudCoral  = vec3(0.94, 0.46, 0.52);
+                vec3 cloudGold   = vec3(1.00, 0.76, 0.48);
+                vec3 cloudLit = mix(cloudShadow, mix(cloudCoral, cloudGold, exp(-sunDist * 2.4)), rim * 0.86);
+                col = mix(col, cloudLit, cAmt * 0.78);
+                col += vec3(1.0, 0.62, 0.36) * pow(rim, 2.2) * cAmt * exp(-sunDist * 1.9) * 0.55;
+              } else {
+                vec3 cloudShade = vec3(0.76, 0.70, 0.86);
+                vec3 cloudPeach = vec3(0.98, 0.75, 0.64);
+                vec3 cloudCrest = vec3(1.00, 0.95, 0.90);
+                vec3 cloudLit = mix(cloudShade, mix(cloudPeach, cloudCrest, rim * 0.72), 0.28 + rim * 0.72);
+                col = mix(col, cloudLit, cAmt * 0.78);
+              }
+            }
+
+            // Delicate high-altitude stars (dark mode only)
+            if (isL < 0.5 && uv.y > 0.48) {
+              vec2 sg = floor(uv * vec2(220.0, 105.0));
+              float rnd = hash21(sg);
+              if (rnd > 0.986) {
+                vec2 sf = fract(uv * vec2(220.0, 105.0)) - 0.5;
+                float d = length(sf);
+                float twinkle = 0.55 + 0.45 * sin(phase * 2.0 + rnd * 62.83);
+                float starVis = smoothstep(0.48, 0.82, uv.y) * smoothstep(0.32, 0.04, d) * twinkle;
+                col += vec3(0.96, 0.92, 1.0) * starVis * 0.65;
+              }
+            }
+
+            return col;
+          }
+
+          void main() {
+            vec2 uv = vUv;
+            float horizonY = 0.305;
+            vec3 col;
+
+            if (uv.y >= horizonY) {
+              col = skyColor(uv, uPhase, uLight);
+            } else {
+              // Mirror-calm silky horizontal twilight / opal water ripples
+              float depth = clamp((horizonY - uv.y) / horizonY, 0.0, 1.0);
+              float persp = 1.0 / (depth + 0.11);
+
+              // Organic horizontal wave bands modulated by smooth periodic noise (no criss-cross grid!)
+              float nWarp = fbm(vec2(uv.x * 5.2 + cos(uPhase) * 0.25, persp * 0.55 + sin(uPhase) * 0.25));
+              float w1 = sin(persp * 6.8 + nWarp * 5.4 - uPhase * 2.0);
+              float w2 = cos(persp * 11.2 - nWarp * 4.2 + uPhase * 1.0 + uv.x * 7.5);
+              float w3 = sin(persp * 18.0 + uv.x * 13.0 + uPhase * 3.0);
+              float ripple = (w1 * 0.52 + w2 * 0.32 + w3 * 0.16) * (0.003 + depth * 0.011);
+
+              vec2 refUv = vec2(
+                clamp(uv.x + ripple * 0.42, 0.0, 1.0),
+                horizonY + abs(horizonY - uv.y) * 0.92 + abs(ripple) * 0.85
+              );
+
+              vec3 reflected = skyColor(refUv, uPhase, uLight);
+
+              if (uLight < 0.5) {
+                vec3 deepWater = vec3(0.044, 0.060, 0.102);
+                col = mix(reflected * 0.82, deepWater, smoothstep(0.08, 0.96, depth) * 0.72);
+                float dx = abs(uv.x - 0.675);
+                float shimmer = smoothstep(0.24 + depth * 0.18, 0.0, dx);
+                float glint = pow(max(0.0, 0.52 + 0.48 * w1), 5.0);
+                float glint2 = pow(max(0.0, 0.5 + 0.5 * w2), 4.0);
+                col += vec3(1.0, 0.68, 0.44) * shimmer * (0.12 + glint * 0.30 + glint2 * 0.16) * (1.0 - depth * 0.52);
+                float vGlow = exp(-dx * 6.2) * exp(-abs(depth - 0.32) * 5.0);
+                col += vec3(0.72, 0.44, 0.95) * vGlow * 0.22;
+              } else {
+                vec3 opalTint = vec3(0.96, 0.93, 0.96);
+                col = mix(reflected * 0.96, opalTint, smoothstep(0.06, 0.96, depth) * 0.50);
+                float dx = abs(uv.x - 0.675);
+                float shimmer = smoothstep(0.26 + depth * 0.22, 0.0, dx);
+                float glint = pow(max(0.0, 0.52 + 0.48 * w1), 4.0);
+                col = mix(col, vec3(1.0, 0.92, 0.84), shimmer * glint * 0.58);
+                // Delicate horizontal silk ripple troughs
+                col -= vec3(0.04, 0.05, 0.03) * max(0.0, -w2) * (1.0 - depth * 0.55) * 0.32;
+              }
+            }
+
+            // Razor horizon glow mist seam
+            float hBand = exp(-abs(uv.y - horizonY) * 48.0);
+            if (uLight < 0.5) {
+              col += vec3(1.0, 0.72, 0.52) * hBand * (0.14 + 0.24 * exp(-abs(uv.x - 0.675) * 4.5));
+            } else {
+              col = mix(col, vec3(1.0, 0.93, 0.88), hBand * 0.55);
+            }
+
+            // Slight left-side calm contrast cushion for display typography
+            float leftWash = smoothstep(0.56, 0.02, uv.x) * smoothstep(0.18, 0.75, uv.y);
+            if (uLight < 0.5) {
+              col = mix(col, vec3(0.051, 0.067, 0.090), leftWash * 0.46);
+            } else {
+              col = mix(col, vec3(0.996, 0.992, 0.988), leftWash * 0.52);
+            }
+
+            // Smooth mathematical vignette to exact target edge color
+            vec3 edgeCol = uLight > 0.5 ? vec3(1.0, 1.0, 1.0) : vec3(13.0 / 255.0, 17.0 / 255.0, 23.0 / 255.0);
+            float fTop = smoothstep(1.0, 0.85, uv.y);
+            float fBot = smoothstep(0.0, 0.16, uv.y);
+            float fL   = smoothstep(0.0, 0.08, uv.x);
+            float fR   = smoothstep(1.0, 0.91, uv.x);
+            float mask = clamp(fTop * fBot * fL * fR, 0.0, 1.0);
+            col = mix(edgeCol, col, mask);
+
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+          }
+        `,
+      });
+
+      const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+      bgScene.add(bgQuad);
+
+      // 2. Offscreen 3D PBR renderer (cosmic neuron-galaxy ring + liquid chrome core)
+      const glCanvas = document.createElement("canvas");
+      glCanvas.width = W;
+      glCanvas.height = H;
+      const renderer = new THREE.WebGLRenderer({
+        canvas: glCanvas,
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = isLight ? 1.08 : 1.24;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
+      camera.position.set(0, 0.15, 7.6);
+      camera.lookAt(0, 0.1, 0);
+
+      // Smooth equirectangular studio reflection map (zero boxy visor edges on liquid chrome!)
+      function makeEquirectEnvTexture() {
+        const ec = document.createElement("canvas");
+        ec.width = 512;
+        ec.height = 256;
+        const g = ec.getContext("2d");
+
+        const sky = g.createLinearGradient(0, 0, 0, 256);
+        if (!isLight) {
+          sky.addColorStop(0.0, "#1E1938");
+          sky.addColorStop(0.32, "#4B2E6B");
+          sky.addColorStop(0.49, "#F472B6");
+          sky.addColorStop(0.56, "#FDBA74");
+          sky.addColorStop(0.64, "#3B284F");
+          sky.addColorStop(1.0, "#0E1220");
+        } else {
+          sky.addColorStop(0.0, "#E2E8F0");
+          sky.addColorStop(0.28, "#F8FAFC");
+          sky.addColorStop(0.47, "#3B3354");
+          sky.addColorStop(0.53, "#E07A5F");
+          sky.addColorStop(0.60, "#F8EFEA");
+          sky.addColorStop(0.78, "#94A3B8");
+          sky.addColorStop(1.0, "#475569");
+        }
+        g.fillStyle = sky;
+        g.fillRect(0, 0, 512, 256);
+
+        // Soft diffused organic studio light lobes (no hard rectangles)
+        const lobes = isLight
+          ? [
+              [150, 46, 120, 44, "rgba(255,255,255,0.95)"],
+              [370, 58, 110, 40, "rgba(255,248,242,0.88)"],
+              [120, 148, 95, 36, "rgba(217,93,57,0.65)"],
+              [390, 126, 95, 38, "rgba(124,58,237,0.52)"],
+              [260, 112, 85, 22, "rgba(255,255,255,0.92)"],
+            ]
+          : [
+              [140, 44, 125, 42, "rgba(255,255,255,0.96)"],
+              [380, 62, 110, 38, "rgba(226,232,240,0.82)"],
+              [190, 134, 135, 36, "rgba(253,186,116,0.92)"],
+              [340, 128, 110, 42, "rgba(192,132,252,0.78)"],
+              [90, 118, 95, 30, "rgba(244,114,182,0.75)"],
+            ];
+        for (const [lx, ly, rx, ry, col] of lobes) {
+          g.save();
+          g.translate(lx, ly);
+          g.scale(1, ry / rx);
+          const rg = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+          rg.addColorStop(0, col);
+          rg.addColorStop(0.55, col.replace(/[\d.]+\)$/, "0.35)"));
+          rg.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = rg;
+          g.beginPath();
+          g.arc(0, 0, rx, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+
+        const tex = new THREE.CanvasTexture(ec);
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const rawEnv = makeEquirectEnvTexture();
+      const envRT = pmrem.fromEquirectangular(rawEnv);
+      scene.environment = envRT.texture;
+      rawEnv.dispose();
+      pmrem.dispose();
+
+      // Key & rim lights
+      const keyLight = new THREE.DirectionalLight(isLight ? 0xfff5e8 : 0xfed7aa, isLight ? 2.4 : 2.8);
+      keyLight.position.set(4.5, 3.0, 4.5);
+      scene.add(keyLight);
+
+      const violetRim = new THREE.DirectionalLight(isLight ? 0x7c3aed : 0xc084fc, isLight ? 1.5 : 2.4);
+      violetRim.position.set(-4.5, 2.5, 1.5);
+      scene.add(violetRim);
+
+      const coralBounce = new THREE.PointLight(isLight ? 0xd95d39 : 0xf472b6, isLight ? 5.0 : 8.5, 16);
+      coralBounce.position.set(1.8, -1.4, 2.4);
+      scene.add(coralBounce);
+
+      const ambLight = new THREE.AmbientLight(isLight ? 0xf8f4f0 : 0x3b2f58, isLight ? 0.9 : 0.65);
+      scene.add(ambLight);
+
+      // Soft radial glow sprite texture generator
+      function makeGlowTexture(stops) {
+        const sc = document.createElement("canvas");
+        sc.width = 128;
+        sc.height = 128;
+        const sctx = sc.getContext("2d");
+        const g = sctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        stops.forEach(([o, c]) => g.addColorStop(o, c));
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(sc);
+      }
+
+      const warmGlowTex = makeGlowTexture(
+        isLight
+          ? [
+              [0, "rgba(217, 93, 57, 0.95)"],
+              [0.32, "rgba(217, 93, 57, 0.42)"],
+              [1, "rgba(217, 93, 57, 0)"],
+            ]
+          : [
+              [0, "rgba(255, 245, 224, 1.0)"],
+              [0.24, "rgba(253, 186, 116, 0.72)"],
+              [0.6, "rgba(244, 114, 182, 0.22)"],
+              [1, "rgba(244, 114, 182, 0)"],
+            ],
+      );
+
+      const violetGlowTex = makeGlowTexture(
+        isLight
+          ? [
+              [0, "rgba(124, 58, 237, 0.92)"],
+              [0.35, "rgba(124, 58, 237, 0.36)"],
+              [1, "rgba(124, 58, 237, 0)"],
+            ]
+          : [
+              [0, "rgba(244, 232, 255, 1.0)"],
+              [0.28, "rgba(192, 132, 252, 0.68)"],
+              [0.62, "rgba(139, 92, 246, 0.18)"],
+              [1, "rgba(139, 92, 246, 0)"],
+            ],
+      );
+
+      const pearlGlowTex = makeGlowTexture(
+        isLight
+          ? [
+              [0, "rgba(255, 255, 255, 0.95)"],
+              [0.45, "rgba(253, 212, 185, 0.38)"],
+              [1, "rgba(255, 255, 255, 0)"],
+            ]
+          : [
+              [0, "rgba(255, 247, 237, 0.95)"],
+              [0.4, "rgba(253, 186, 116, 0.35)"],
+              [1, "rgba(192, 132, 252, 0)"],
+            ],
+      );
+
+      // Centerpiece group positioned right-center over horizon
+      const galaxyRoot = new THREE.Group();
+      galaxyRoot.position.set(1.62, 0.42, 0.0);
+      scene.add(galaxyRoot);
+
+      // Atmospheric halo behind the ring
+      const haloSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: isLight ? pearlGlowTex : warmGlowTex,
+          transparent: true,
+          opacity: isLight ? 0.45 : 0.28,
+          blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      haloSprite.scale.set(5.4, 3.8, 1);
+      haloSprite.position.set(0, 0, -1.6);
+      galaxyRoot.add(haloSprite);
+
+      // 2a. Morphing Liquid-Chrome Core
+      const coreGeo = new THREE.SphereGeometry(0.66, 52, 38);
+      const posAttr = coreGeo.attributes.position;
+      const basePositions = new Float32Array(posAttr.array);
+
+      const coreMat = new THREE.MeshPhysicalMaterial({
+        color: isLight ? 0xeef2f7 : 0xf2f6ff,
+        metalness: 1.0,
+        roughness: isLight ? 0.045 : 0.055,
+        iridescence: isLight ? 0.78 : 0.92,
+        iridescenceIOR: 1.42,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.03,
+        envMapIntensity: isLight ? 1.45 : 1.55,
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      galaxyRoot.add(coreMesh);
+
+      // Subtle glowing inner rim ring hugging the core
+      const innerCorona = new THREE.Mesh(
+        new THREE.TorusGeometry(0.76, 0.012, 16, 96),
+        new THREE.MeshBasicMaterial({
+          color: isLight ? 0xd95d39 : 0xfdba74,
+          transparent: true,
+          opacity: isLight ? 0.55 : 0.75,
+        }),
+      );
+      innerCorona.rotation.x = Math.PI * 0.42;
+      innerCorona.rotation.y = 0.22;
+      galaxyRoot.add(innerCorona);
+
+      // 2b. Tilted Cosmic Neuron-Galaxy Ring
+      const ringTiltGroup = new THREE.Group();
+      ringTiltGroup.rotation.set(0.38, -0.14, -0.24);
+      galaxyRoot.add(ringTiltGroup);
+
+      // 3 concentric orbital rings
+      const ringSpecs = [
+        { r: 1.18, tube: 0.015, color: isLight ? 0x94a3b8 : 0xe2e8f0, metal: 1.0, rough: 0.08, op: 0.92, rx: Math.PI / 2 },
+        { r: 1.56, tube: 0.013, color: isLight ? 0xd95d39 : 0xfdba74, metal: 0.45, rough: 0.22, op: isLight ? 0.72 : 0.78, rx: Math.PI / 2 + 0.08 },
+        { r: 1.98, tube: 0.01, color: isLight ? 0x7c3aed : 0xc084fc, metal: 0.3, rough: 0.28, op: isLight ? 0.58 : 0.62, rx: Math.PI / 2 - 0.1 },
+      ];
+      const orbitRings = ringSpecs.map((spec) => {
+        const mat = new THREE.MeshStandardMaterial({
+          color: spec.color,
+          emissive: spec.color,
+          emissiveIntensity: isLight ? 0.18 : 0.65,
+          metalness: spec.metal,
+          roughness: spec.rough,
+          transparent: true,
+          opacity: spec.op,
+        });
+        const mesh = new THREE.Mesh(new THREE.TorusGeometry(spec.r, spec.tube, 14, 128), mat);
+        mesh.rotation.x = spec.rx;
+        ringTiltGroup.add(mesh);
+        return mesh;
+      });
+
+      // Deterministic PRNG so layout is artistic and reproducible
+      let seedVal = 7071;
+      function rand() {
+        seedVal = (seedVal * 16807) % 2147483647;
+        return (seedVal - 1) / 2147483646;
+      }
+
+      // 20 sculptural synaptic neural filaments wrapping organically around the ring
+      const filamentCurves = [];
+      const pulseActors = [];
+
+      const filamentColorsDark = [0xfdba74, 0xf472b6, 0xc084fc, 0xfff7ed, 0xfb923c];
+      const filamentColorsLight = [0xd95d39, 0xbe185d, 0x7c3aed, 0x64748b, 0xb45309];
+      const palette = isLight ? filamentColorsLight : filamentColorsDark;
+
+      for (let i = 0; i < 20; i++) {
+        const startAngle = (i / 20) * Math.PI * 2 + (rand() - 0.5) * 0.18;
+        const arcSpan = Math.PI * (0.58 + rand() * 0.62);
+        const rBase = 1.02 + (i % 4) * 0.28 + rand() * 0.16;
+        const ampY = 0.08 + rand() * 0.24;
+        const phaseY = rand() * Math.PI * 2;
+        const pts = [];
+        const segs = 12;
+        for (let s = 0; s <= segs; s++) {
+          const u = s / segs;
+          const a = startAngle + u * arcSpan;
+          const rWobble = Math.sin(u * Math.PI) * (0.14 - (i % 3) * 0.07) + Math.cos(u * Math.PI * 2 + phaseY) * 0.06;
+          const r = rBase + rWobble;
+          const y = Math.sin(u * Math.PI * 2 + phaseY) * ampY * Math.sin(u * Math.PI);
+          pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        filamentCurves.push(curve);
+
+        const col = palette[i % palette.length];
+        const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.0055 + (i % 3) * 0.0022, 6, false);
+        const tubeMat = new THREE.MeshBasicMaterial({
+          color: col,
+          transparent: true,
+          opacity: isLight ? 0.52 + (i % 2) * 0.18 : 0.44 + (i % 3) * 0.18,
+          blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        ringTiltGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+        // 1-2 firing synaptic impulses traveling strictly 2pi-periodically along curve
+        const impulseCount = i % 2 === 0 ? 2 : 1;
+        for (let k = 0; k < impulseCount; k++) {
+          const useViolet = (i + k) % 2 === 1;
+          const coreDot = new THREE.Mesh(
+            new THREE.SphereGeometry(isLight ? 0.02 + (i % 3) * 0.006 : 0.026 + (i % 3) * 0.008, 12, 12),
+            new THREE.MeshBasicMaterial({
+              color: 0xfffaf2,
+            }),
+          );
+          const glow = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: useViolet ? violetGlowTex : warmGlowTex,
+              transparent: true,
+              opacity: isLight ? 0.88 : 0.94,
+              blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+              depthWrite: false,
+            }),
+          );
+          const gs = isLight ? 0.27 : 0.36;
+          glow.scale.set(gs, gs, 1);
+          coreDot.add(glow);
+          ringTiltGroup.add(coreDot);
+
+          pulseActors.push({
+            curve,
+            obj: coreDot,
+            offset: (rand() + k * 0.5) % 1,
+            dir: i % 3 === 0 ? -1 : 1,
+            baseScale: 0.8 + rand() * 0.45,
+          });
+        }
+      }
+
+      // Orbiting chrome & frosted glass satellite nodes
+      const satNodes = [];
+      for (let i = 0; i < 6; i++) {
+        const isGlass = i % 2 === 0;
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(isGlass ? 0.068 : 0.052, 20, 20),
+          new THREE.MeshPhysicalMaterial({
+            color: isGlass ? (isLight ? 0xf6f0f2 : 0xe9eef8) : (isLight ? 0xd95d39 : 0xfdba74),
+            metalness: isGlass ? 0.95 : 0.85,
+            roughness: isGlass ? 0.06 : 0.16,
+            clearcoat: 1.0,
+            iridescence: 0.8,
+          }),
+        );
+        ringTiltGroup.add(mesh);
+        satNodes.push({
+          mesh,
+          r: 1.25 + (i % 3) * 0.42,
+          angle0: (i / 6) * Math.PI * 2 + 0.35,
+          yAmp: 0.18 + (i % 2) * 0.14,
+          harm: i % 2 === 0 ? 1 : -1,
+        });
+      }
+
+      // 260 tiny spiral galaxy stardust specks
+      const dustCount = 260;
+      const dustPositions = new Float32Array(dustCount * 3);
+      const dustColors = new Float32Array(dustCount * 3);
+      const cA = new THREE.Color(isLight ? 0xd95d39 : 0xfdba74);
+      const cB = new THREE.Color(isLight ? 0x7c3aed : 0xc084fc);
+      const cC = new THREE.Color(isLight ? 0x64748b : 0xfff7ed);
+      const tmpC = new THREE.Color();
+
+      for (let i = 0; i < dustCount; i++) {
+        const arm = i % 3;
+        const t = Math.pow(rand(), 0.72);
+        const radius = 0.92 + t * 1.48;
+        const angle = (arm * Math.PI * 2) / 3 + t * 2.8 + (rand() - 0.5) * 0.75;
+        const y = (rand() - 0.5) * (0.28 + t * 0.25);
+        dustPositions[i * 3] = Math.cos(angle) * radius;
+        dustPositions[i * 3 + 1] = y;
+        dustPositions[i * 3 + 2] = Math.sin(angle) * radius;
+        const pick = rand();
+        tmpC.copy(pick < 0.42 ? cA : pick < 0.78 ? cB : cC);
+        dustColors[i * 3] = tmpC.r;
+        dustColors[i * 3 + 1] = tmpC.g;
+        dustColors[i * 3 + 2] = tmpC.b;
+      }
+
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+      dustGeo.setAttribute("color", new THREE.BufferAttribute(dustColors, 3));
+      const dustPts = new THREE.Points(
+        dustGeo,
+        new THREE.PointsMaterial({
+          size: isLight ? 0.052 : 0.068,
+          map: isLight ? violetGlowTex : pearlGlowTex,
+          vertexColors: true,
+          transparent: true,
+          opacity: isLight ? 0.65 : 0.85,
+          blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      ringTiltGroup.add(dustPts);
+
+      function updateCoreMorph(phase) {
+        const arr = posAttr.array;
+        for (let i = 0; i < posAttr.count; i++) {
+          const i3 = i * 3;
+          const bx = basePositions[i3];
+          const by = basePositions[i3 + 1];
+          const bz = basePositions[i3 + 2];
+          // Strictly 2pi-periodic liquid ripples over the unit sphere
+          const w1 = Math.sin(bx * 4.2 + phase) * Math.cos(by * 3.8 - phase);
+          const w2 = Math.sin(bz * 5.1 + phase * 2.0 + by * 2.4);
+          const w3 = Math.cos((bx + bz) * 3.1 - phase);
+          const disp = 1.0 + w1 * 0.045 + w2 * 0.026 + w3 * 0.018;
+          arr[i3] = bx * disp;
+          arr[i3 + 1] = by * disp;
+          arr[i3 + 2] = bz * disp;
+        }
+        posAttr.needsUpdate = true;
+        coreGeo.computeVertexNormals();
+      }
+
+      function drawEditorialOverlay(phase, frameNorm) {
+        ctx.save();
+
+        // Subtle reflected cosmic-ring glow sitting on the water horizon
+        const reflG = ctx.createRadialGradient(676, 355, 8, 676, 365, 165);
+        if (!isLight) {
+          reflG.addColorStop(0, "rgba(253, 186, 116, 0.24)");
+          reflG.addColorStop(0.45, "rgba(192, 132, 252, 0.14)");
+          reflG.addColorStop(1, "rgba(13, 17, 23, 0)");
+        } else {
+          reflG.addColorStop(0, "rgba(217, 93, 57, 0.13)");
+          reflG.addColorStop(0.5, "rgba(124, 58, 237, 0.07)");
+          reflG.addColorStop(1, "rgba(255, 255, 255, 0)");
+        }
+        ctx.fillStyle = reflG;
+        ctx.beginPath();
+        ctx.ellipse(676, 362, 178, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tx = 66;
+
+        // Eyebrow with softly pulsing twilight/terracotta dot
+        const dotPulse = 0.72 + 0.28 * Math.sin(phase * 2.0);
+        ctx.beginPath();
+        ctx.arc(tx + 4, 126, 3.3, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? `rgba(217, 93, 57, ${dotPulse.toFixed(3)})`
+          : `rgba(253, 186, 116, ${dotPulse.toFixed(3)})`;
+        ctx.fill();
+
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = isLight ? "rgba(82, 88, 102, 0.92)" : "rgba(226, 232, 240, 0.78)";
+        ctx.letterSpacing = "0.24em";
+        ctx.textBaseline = "middle";
+        ctx.fillText("TWILIGHT NEURON · IST", tx + 16, 126);
+
+        // Monumental Two-Line Cormorant Garamond Title
+        ctx.textBaseline = "alphabetic";
+        if (!isLight) {
+          ctx.shadowColor = "rgba(10, 12, 24, 0.65)";
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 6;
+        } else {
+          ctx.shadowColor = "rgba(255, 255, 255, 0.8)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 2;
+        }
+
+        ctx.font = '700 94px "Cormorant Garamond", Georgia, serif';
+        ctx.letterSpacing = "0.06em";
+        ctx.fillStyle = isLight ? "#14161D" : "#FFF7ED";
+        ctx.fillText("SARIT", tx, 224);
+
+        // Sculptural Italic Surname with Sunset-Chrome Gradient
+        ctx.font = 'italic 600 104px "Cormorant Garamond", Georgia, serif';
+        ctx.letterSpacing = "0.04em";
+        const grad = ctx.createLinearGradient(tx, 290, tx + 340, 310);
+        if (!isLight) {
+          grad.addColorStop(0.0, "#FDBA74");
+          grad.addColorStop(0.46, "#F472B6");
+          grad.addColorStop(0.84, "#C084FC");
+          grad.addColorStop(1.0, "#F8FAFC");
+        } else {
+          grad.addColorStop(0.0, "#C84B28");
+          grad.addColorStop(0.48, "#BE185D");
+          grad.addColorStop(1.0, "#6D28D9");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillText("BOSE", tx + 4, 304);
+
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.shadowColor = "transparent";
+
+        // Hairline silver-gold divider with animated glint
+        const divY = 330;
+        const divW = 312;
+        ctx.fillStyle = isLight ? "rgba(20, 22, 29, 0.16)" : "rgba(255, 255, 255, 0.22)";
+        ctx.fillRect(tx, divY, divW, 1);
+
+        const glintPos = tx + ((frameNorm * 1.0) % 1) * divW;
+        const glintG = ctx.createLinearGradient(glintPos - 58, 0, glintPos + 58, 0);
+        if (!isLight) {
+          glintG.addColorStop(0, "rgba(255,255,255,0)");
+          glintG.addColorStop(0.5, "rgba(255,247,237,0.95)");
+          glintG.addColorStop(1, "rgba(255,255,255,0)");
+        } else {
+          glintG.addColorStop(0, "rgba(217,93,57,0)");
+          glintG.addColorStop(0.5, "rgba(217,93,57,0.88)");
+          glintG.addColorStop(1, "rgba(217,93,57,0)");
+        }
+        ctx.fillStyle = glintG;
+        ctx.fillRect(tx, divY - 0.5, divW, 2);
+
+        // Subtitle
+        ctx.font = '500 11.5px "JetBrains Mono", monospace';
+        ctx.letterSpacing = "0.18em";
+        ctx.fillStyle = isLight ? "rgba(28, 32, 42, 0.92)" : "rgba(255, 247, 237, 0.92)";
+        ctx.textBaseline = "top";
+        ctx.fillText("FULL-STACK & AI ARCHITECT · KOLKATA, IN", tx, 349);
+
+        // Subtle monograph metadata line
+        ctx.font = '400 10px "JetBrains Mono", monospace';
+        ctx.letterSpacing = "0.2em";
+        ctx.fillStyle = isLight ? "rgba(66, 72, 86, 0.86)" : "rgba(226, 220, 238, 0.84)";
+        ctx.fillText("WEB SYSTEMS · APPLIED AI · DESIGN ENGINEERING", tx, 375);
+
+        ctx.restore();
+      }
+
+      // Guaranteed mathematically exact seamless edge feathering to #0D1117 / #FFFFFF
+      function applySeamlessEdgeMask() {
+        const [r, g, b] = EDGE_RGB;
+        const rgb = `${r}, ${g}, ${b}`;
+
+        // Top fade (0..44px)
+        const gt = ctx.createLinearGradient(0, 0, 0, 44);
+        gt.addColorStop(0, `rgba(${rgb}, 1)`);
+        gt.addColorStop(0.35, `rgba(${rgb}, 0.65)`);
+        gt.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = gt;
+        ctx.fillRect(0, 0, W, 44);
+
+        // Bottom fade (H-52..H)
+        const gb = ctx.createLinearGradient(0, H - 52, 0, H);
+        gb.addColorStop(0, `rgba(${rgb}, 0)`);
+        gb.addColorStop(0.68, `rgba(${rgb}, 0.72)`);
+        gb.addColorStop(1, `rgba(${rgb}, 1)`);
+        ctx.fillStyle = gb;
+        ctx.fillRect(0, H - 52, W, 52);
+
+        // Left fade (0..44px)
+        const gl = ctx.createLinearGradient(0, 0, 44, 0);
+        gl.addColorStop(0, `rgba(${rgb}, 1)`);
+        gl.addColorStop(0.4, `rgba(${rgb}, 0.55)`);
+        gl.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = gl;
+        ctx.fillRect(0, 0, 44, H);
+
+        // Right fade (W-52..W)
+        const gr = ctx.createLinearGradient(W - 52, 0, W, 0);
+        gr.addColorStop(0, `rgba(${rgb}, 0)`);
+        gr.addColorStop(0.62, `rgba(${rgb}, 0.58)`);
+        gr.addColorStop(1, `rgba(${rgb}, 1)`);
+        ctx.fillStyle = gr;
+        ctx.fillRect(W - 52, 0, 52, H);
+
+        // Exact 2px safety perimeter lock
+        ctx.fillStyle = EDGE_HEX;
+        ctx.fillRect(0, 0, W, 2);
+        ctx.fillRect(0, H - 2, W, 2);
+        ctx.fillRect(0, 0, 2, H);
+        ctx.fillRect(W - 2, 0, 2, H);
+      }
+
+      window.__renderFrame = (frameIndex, totalFrames) => {
+        const frameNorm = frameIndex / totalFrames;
+        const phase = frameNorm * Math.PI * 2;
+
+        // Update sky + ocean shader
+        bgUniforms.uPhase.value = phase;
+        bgRenderer.render(bgScene, bgCam);
+
+        // Update 3D neuron-galaxy centerpiece (strictly 2pi-periodic!)
+        galaxyRoot.position.y = 0.42 + Math.sin(phase) * 0.055;
+        ringTiltGroup.rotation.x = 0.38 + Math.sin(phase) * 0.06;
+        ringTiltGroup.rotation.z = -0.24 + Math.cos(phase) * 0.045;
+        ringTiltGroup.rotation.y = -0.14 + Math.sin(phase) * 0.14;
+        orbitRings[0].rotation.z = phase;
+        orbitRings[1].rotation.z = -phase;
+        orbitRings[2].rotation.z = phase;
+        innerCorona.rotation.z = -phase;
+        dustPts.rotation.y = phase;
+
+        updateCoreMorph(phase);
+
+        for (const p of pulseActors) {
+          const t = (p.offset + frameNorm * p.dir + 4) % 1;
+          const pt = p.curve.getPointAt(t);
+          p.obj.position.copy(pt);
+          const fade = Math.sin(t * Math.PI);
+          const s = p.baseScale * (0.35 + fade * 0.95);
+          p.obj.scale.setScalar(s);
+        }
+
+        for (const s of satNodes) {
+          const a = s.angle0 + phase * s.harm;
+          s.mesh.position.set(
+            Math.cos(a) * s.r,
+            Math.sin(phase * 2.0 + s.angle0) * s.yAmp,
+            Math.sin(a) * s.r,
+          );
+        }
+
+        renderer.render(scene, camera);
+
+        // Composite layers onto #out
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(bgCanvas, 0, 0);
+        ctx.drawImage(glCanvas, 0, 0);
+        drawEditorialOverlay(phase, frameNorm);
+        applySeamlessEdgeMask();
+      };
+
+      document.fonts.ready.then(() => {
+        window.__renderFrame(0, 72);
+        window.__ready = true;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1000, height=275" />
+    <title>NYZ OS Flagship Spotlight</title>
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-500-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("/fonts/space-grotesk/files/space-grotesk-latin-700-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("/fonts/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url("/fonts/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2")
+          format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1000px;
+        height: 275px;
+        overflow: hidden;
+        background: #0d1117;
+      }
+      canvas#out {
+        display: block;
+        width: 1000px;
+        height: 275px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="out" width="1000" height="275"></canvas>
+
+    <script type="module">
+      import * as THREE from "/three.module.js";
+
+      const W = 1000;
+      const H = 275;
+      const params = new URLSearchParams(window.location.search);
+      const isLight = params.get("variant") === "light";
+      const EDGE_HEX = isLight ? "#FFFFFF" : "#0D1117";
+
+      document.documentElement.style.background = EDGE_HEX;
+      document.body.style.background = EDGE_HEX;
+
+      const outCanvas = document.getElementById("out");
+      const ctx = outCanvas.getContext("2d", { willReadFrequently: true });
+
+      // Rounded viewport geometry (exact outer margin stays pure EDGE_HEX)
+      const CARD = { x: 10, y: 8, w: 980, h: 255, r: 18 };
+
+      function roundedRectPath(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Offscreen WebGL 3D scene for floating frosted-glass OS panes & waveform ribbon
+      const glCanvas = document.createElement("canvas");
+      glCanvas.width = W;
+      glCanvas.height = H;
+      const renderer = new THREE.WebGLRenderer({
+        canvas: glCanvas,
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = isLight ? 1.12 : 1.24;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(31, W / H, 0.1, 80);
+      camera.position.set(0, 0.2, 6.8);
+      camera.lookAt(0, 0, 0);
+
+      // Studio softbox PMREM for liquid-chrome rims
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(isLight ? 0xf3eef2 : 0x13172a);
+      function addPanel(col, mult, pos, scale, rx = 0, ry = 0) {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(1, 1),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(col).multiplyScalar(mult),
+            side: THREE.DoubleSide,
+          }),
+        );
+        m.position.set(pos[0], pos[1], pos[2]);
+        m.scale.set(scale[0], scale[1], 1);
+        m.rotation.set(rx, ry, 0);
+        envScene.add(m);
+      }
+      if (!isLight) {
+        addPanel(0xffffff, 4.2, [2, 5, 2], [8, 2.6], Math.PI * 0.4, 0.2);
+        addPanel(0xfdba74, 3.4, [-4, -1, 3], [5, 3], -0.2, 0.7);
+        addPanel(0xc084fc, 2.8, [4, 1, 2], [5, 3], 0.1, -0.8);
+      } else {
+        addPanel(0xffffff, 4.0, [2, 5, 2], [9, 3], Math.PI * 0.4, 0.2);
+        addPanel(0x282138, 0.3, [-4, 0, 1], [4, 5], 0, 1.0);
+        addPanel(0xd95d39, 2.4, [-2, -2.5, 3], [5, 2.5], -0.3, 0.5);
+        addPanel(0x7c3aed, 1.8, [4, 1.8, 2.2], [4, 2.8], 0.2, -0.9);
+      }
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+
+      const key = new THREE.DirectionalLight(isLight ? 0xfff7ed : 0xfed7aa, 2.4);
+      key.position.set(4, 3, 5);
+      scene.add(key);
+
+      const rim = new THREE.DirectionalLight(isLight ? 0x7c3aed : 0xc084fc, 2.0);
+      rim.position.set(-4, 2, 2);
+      scene.add(rim);
+
+      scene.add(new THREE.AmbientLight(isLight ? 0xffffff : 0x3b335c, isLight ? 0.95 : 0.75));
+
+      // Paint crisp frosted-glass OS window textures
+      function makeOsWindowTexture(kind) {
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 340;
+        const g = c.getContext("2d");
+
+        // Glass fill
+        const bg = g.createLinearGradient(0, 0, 512, 340);
+        if (!isLight) {
+          bg.addColorStop(0, "rgba(28, 34, 58, 0.88)");
+          bg.addColorStop(1, "rgba(18, 22, 40, 0.92)");
+        } else {
+          bg.addColorStop(0, "rgba(252, 250, 247, 0.94)");
+          bg.addColorStop(1, "rgba(241, 237, 231, 0.96)");
+        }
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 512, 340);
+
+        // Top chrome window bar
+        g.fillStyle = isLight ? "rgba(20, 22, 29, 0.055)" : "rgba(255, 255, 255, 0.075)";
+        g.fillRect(0, 0, 512, 42);
+        g.fillStyle = isLight ? "rgba(20, 22, 29, 0.12)" : "rgba(255, 255, 255, 0.22)";
+        g.fillRect(0, 42, 512, 1.5);
+
+        // Window dots
+        const dots = isLight
+          ? ["#D95D39", "#B45309", "#7C3AED"]
+          : ["#F472B6", "#FDBA74", "#C084FC"];
+        dots.forEach((col, i) => {
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(28 + i * 20, 21, 5.5, 0, Math.PI * 2);
+          g.fill();
+        });
+
+        g.font = '600 13px "JetBrains Mono", monospace';
+        g.fillStyle = isLight ? "#525866" : "rgba(226, 232, 240, 0.72)";
+        const title =
+          kind === "shell"
+            ? "opfs://kernel.fs"
+            : kind === "audio"
+              ? "synth://dsp.bus"
+              : "nyz://desktop.os";
+        g.fillText(title, 100, 26);
+
+        if (kind === "desktop") {
+          // Center prism & floating dock motif
+          const cg = g.createRadialGradient(256, 176, 10, 256, 176, 130);
+          cg.addColorStop(0, isLight ? "rgba(217, 93, 57, 0.22)" : "rgba(253, 186, 116, 0.30)");
+          cg.addColorStop(0.55, isLight ? "rgba(124, 58, 237, 0.14)" : "rgba(192, 132, 252, 0.22)");
+          cg.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = cg;
+          g.fillRect(40, 60, 432, 230);
+
+          // Geometric diamond OS emblem
+          g.strokeStyle = isLight ? "#C84B28" : "#FDBA74";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(256, 98);
+          g.lineTo(318, 168);
+          g.lineTo(256, 238);
+          g.lineTo(194, 168);
+          g.closePath();
+          g.stroke();
+
+          g.strokeStyle = isLight ? "#6D28D9" : "#C084FC";
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(256, 122);
+          g.lineTo(294, 168);
+          g.lineTo(256, 214);
+          g.lineTo(218, 168);
+          g.closePath();
+          g.stroke();
+
+          g.font = '700 22px "Space Grotesk", sans-serif';
+          g.fillStyle = isLight ? "#14161D" : "#FFF7ED";
+          g.textAlign = "center";
+          g.fillText("NYZ OS", 256, 266);
+          g.textAlign = "left";
+
+          // Miniature VisionOS dock
+          g.fillStyle = isLight ? "rgba(20, 22, 29, 0.08)" : "rgba(255, 255, 255, 0.12)";
+          g.fillRect(142, 290, 228, 30);
+          for (let i = 0; i < 5; i++) {
+            g.fillStyle = [
+              isLight ? "#C84B28" : "#FDBA74",
+              isLight ? "#6D28D9" : "#C084FC",
+              isLight ? "#BE185D" : "#F472B6",
+              isLight ? "#334155" : "#E2E8F0",
+              isLight ? "#0F766E" : "#34D399",
+            ][i];
+            g.beginPath();
+            g.roundRect(160 + i * 40, 297, 22, 16, 4);
+            g.fill();
+          }
+        } else if (kind === "shell") {
+          const lines = [
+            "$ mount opfs:/home --rw",
+            "  ✓ 48.2 MB persisted",
+            "$ physics.step(dt=16.6ms)",
+            "  ✓ rigid-body 60.0 fps",
+            "$ theme.shift('twilight')",
+            "  ✓ active shader ready",
+          ];
+          g.font = '500 18px "JetBrains Mono", monospace';
+          lines.forEach((ln, i) => {
+            g.fillStyle =
+              i % 2 === 0
+                ? isLight ? "#14161D" : "#FFF7ED"
+                : isLight ? "#C84B28" : "#FDBA74";
+            g.fillText(ln, 34, 96 + i * 38);
+          });
+        } else {
+          // Procedural audio waveform bars
+          for (let i = 0; i < 22; i++) {
+            const h = 34 + Math.sin(i * 0.62) * 58 + Math.cos(i * 1.15) * 32;
+            const barH = Math.max(18, Math.abs(h) * 1.5);
+            const grad = g.createLinearGradient(0, 190 - barH / 2, 0, 190 + barH / 2);
+            if (!isLight) {
+              grad.addColorStop(0, "#FDBA74");
+              grad.addColorStop(0.55, "#F472B6");
+              grad.addColorStop(1, "#C084FC");
+            } else {
+              grad.addColorStop(0, "#C84B28");
+              grad.addColorStop(0.55, "#BE185D");
+              grad.addColorStop(1, "#6D28D9");
+            }
+            g.fillStyle = grad;
+            g.beginPath();
+            g.roundRect(38 + i * 20, 190 - barH / 2, 11, barH, 5);
+            g.fill();
+          }
+          g.font = '500 13px "JetBrains Mono", monospace';
+          g.fillStyle = isLight ? "#525866" : "rgba(226, 232, 240, 0.7)";
+          g.fillText("OSCILLATOR · 440 HZ · SINE/TRI", 38, 304);
+        }
+
+        // Crisp liquid-silver border
+        g.strokeStyle = isLight ? "rgba(20, 22, 29, 0.28)" : "rgba(255, 255, 255, 0.45)";
+        g.lineWidth = 3.5;
+        g.strokeRect(1.75, 1.75, 508.5, 336.5);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const stageGroup = new THREE.Group();
+      stageGroup.position.set(2.25, 0.02, 0.0);
+      scene.add(stageGroup);
+
+      function buildGlassPane(kind, width, height) {
+        const group = new THREE.Group();
+        const tex = makeOsWindowTexture(kind);
+        const face = new THREE.Mesh(
+          new THREE.PlaneGeometry(width, height),
+          new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: isLight ? 0.98 : 0.95,
+            toneMapped: false,
+          }),
+        );
+        face.position.z = 0.022;
+        group.add(face);
+
+        // Brushed chrome thickness bezel behind the pane
+        const bezel = new THREE.Mesh(
+          new THREE.BoxGeometry(width + 0.045, height + 0.045, 0.036),
+          new THREE.MeshStandardMaterial({
+            color: isLight ? 0x94a3b8 : 0xcbd5e1,
+            metalness: 1.0,
+            roughness: 0.16,
+          }),
+        );
+        group.add(bezel);
+        return group;
+      }
+
+      const backPane = buildGlassPane("shell", 2.05, 1.36);
+      backPane.position.set(-1.15, 0.42, -0.95);
+      backPane.rotation.set(0.08, 0.38, -0.05);
+      stageGroup.add(backPane);
+
+      const centerPane = buildGlassPane("desktop", 2.38, 1.58);
+      centerPane.position.set(0.18, 0.0, 0.18);
+      centerPane.rotation.set(-0.04, -0.26, 0.02);
+      stageGroup.add(centerPane);
+
+      const frontPane = buildGlassPane("audio", 1.72, 1.14);
+      frontPane.position.set(1.56, -0.34, 0.72);
+      frontPane.rotation.set(0.09, -0.46, 0.04);
+      stageGroup.add(frontPane);
+
+      // Orbiting chrome rings framing cleanly behind/around the OS windows
+      const chromeRing1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.68, 0.012, 14, 110),
+        new THREE.MeshStandardMaterial({
+          color: isLight ? 0x64748b : 0xe2e8f0,
+          emissive: isLight ? 0xd95d39 : 0xfdba74,
+          emissiveIntensity: isLight ? 0.14 : 0.35,
+          metalness: 1.0,
+          roughness: 0.08,
+          transparent: true,
+          opacity: 0.72,
+        }),
+      );
+      chromeRing1.rotation.set(1.24, 0.2, -0.14);
+      chromeRing1.position.z = -1.35;
+      stageGroup.add(chromeRing1);
+
+      const chromeRing2 = new THREE.Mesh(
+        new THREE.TorusGeometry(3.05, 0.0085, 14, 110),
+        new THREE.MeshStandardMaterial({
+          color: isLight ? 0x7c3aed : 0xc084fc,
+          emissive: isLight ? 0x7c3aed : 0xc084fc,
+          emissiveIntensity: isLight ? 0.14 : 0.4,
+          metalness: 0.7,
+          roughness: 0.18,
+          transparent: true,
+          opacity: 0.56,
+        }),
+      );
+      chromeRing2.rotation.set(1.38, -0.25, 0.12);
+      chromeRing2.position.z = -1.55;
+      stageGroup.add(chromeRing2);
+
+      // Procedural 2pi-periodic audio waveform ribbon tucked cleanly behind OS panes
+      const wavePoints = 64;
+      let waveMesh = null;
+      const waveMat = new THREE.MeshBasicMaterial({
+        color: isLight ? 0xd95d39 : 0xfdba74,
+        transparent: true,
+        opacity: isLight ? 0.58 : 0.72,
+      });
+      const waveMat2 = new THREE.MeshBasicMaterial({
+        color: isLight ? 0x7c3aed : 0xc084fc,
+        transparent: true,
+        opacity: isLight ? 0.46 : 0.62,
+      });
+      let waveMesh2 = null;
+
+      function rebuildWaves(phase) {
+        const pts1 = [];
+        const pts2 = [];
+        for (let i = 0; i < wavePoints; i++) {
+          const u = i / (wavePoints - 1);
+          const x = -2.9 + u * 5.8;
+          const env = Math.sin(u * Math.PI);
+          const y1 = (Math.sin(u * 13.0 - phase * 2.0) * 0.44 + Math.cos(u * 21.0 + phase) * 0.14) * env;
+          const z1 = -1.18 + Math.cos(u * 7.0 + phase) * 0.25;
+          pts1.push(new THREE.Vector3(x, y1, z1));
+
+          const y2 = (Math.cos(u * 11.0 + phase * 2.0) * 0.36 + Math.sin(u * 18.0 - phase) * 0.16) * env;
+          const z2 = -1.36 + Math.sin(u * 6.0 - phase) * 0.25;
+          pts2.push(new THREE.Vector3(x, y2, z2));
+        }
+        if (waveMesh) {
+          stageGroup.remove(waveMesh);
+          waveMesh.geometry.dispose();
+        }
+        if (waveMesh2) {
+          stageGroup.remove(waveMesh2);
+          waveMesh2.geometry.dispose();
+        }
+        waveMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts1), 72, 0.015, 6, false),
+          waveMat,
+        );
+        waveMesh2 = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2), 72, 0.011, 6, false),
+          waveMat2,
+        );
+        stageGroup.add(waveMesh);
+        stageGroup.add(waveMesh2);
+      }
+
+      // Floating chrome pearl satellites
+      const orbs = [];
+      for (let i = 0; i < 5; i++) {
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.055 + (i % 2) * 0.022, 16, 16),
+          new THREE.MeshPhysicalMaterial({
+            color: i % 2 === 0 ? (isLight ? 0xd95d39 : 0xfdba74) : (isLight ? 0x7c3aed : 0xe2e8f0),
+            metalness: 0.96,
+            roughness: 0.08,
+            clearcoat: 1.0,
+          }),
+        );
+        stageGroup.add(orb);
+        orbs.push({ orb, r: 2.05 + (i % 3) * 0.28, a0: (i / 5) * Math.PI * 2 });
+      }
+
+      function drawSpotlightFrame(phase, frameNorm) {
+        // Pure exact outer margin color
+        ctx.fillStyle = EDGE_HEX;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft elevation shadow in Light Mode (kept well inside outer 2px border)
+        if (isLight) {
+          ctx.save();
+          ctx.shadowColor = "rgba(18, 22, 34, 0.06)";
+          ctx.shadowBlur = 7;
+          ctx.shadowOffsetY = 2;
+          roundedRectPath(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r);
+          ctx.fillStyle = "#F6F4F0";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Clip inside frosted twilight/alabaster glass viewport
+        ctx.save();
+        roundedRectPath(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r);
+        ctx.clip();
+
+        // Rich atmospheric frosted card base
+        const baseG = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, CARD.y + CARD.h);
+        if (!isLight) {
+          baseG.addColorStop(0.0, "#12172A");
+          baseG.addColorStop(0.55, "#191B30");
+          baseG.addColorStop(1.0, "#23192D");
+        } else {
+          baseG.addColorStop(0.0, "#FAF8F4");
+          baseG.addColorStop(0.55, "#F5F1EC");
+          baseG.addColorStop(1.0, "#F2E9E5");
+        }
+        ctx.fillStyle = baseG;
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+
+        // Ambient sunset apricot & cosmic violet corner aura behind 3D panes
+        const aura1 = ctx.createRadialGradient(735, 138, 12, 735, 138, 340);
+        if (!isLight) {
+          aura1.addColorStop(0, "rgba(253, 186, 116, 0.24)");
+          aura1.addColorStop(0.45, "rgba(244, 114, 182, 0.14)");
+          aura1.addColorStop(1, "rgba(18, 23, 42, 0)");
+        } else {
+          aura1.addColorStop(0, "rgba(217, 93, 57, 0.14)");
+          aura1.addColorStop(0.48, "rgba(190, 24, 93, 0.08)");
+          aura1.addColorStop(1, "rgba(250, 248, 244, 0)");
+        }
+        ctx.fillStyle = aura1;
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+
+        const aura2 = ctx.createRadialGradient(540, 235, 10, 540, 235, 250);
+        if (!isLight) {
+          aura2.addColorStop(0, "rgba(192, 132, 252, 0.18)");
+          aura2.addColorStop(1, "rgba(18, 23, 42, 0)");
+        } else {
+          aura2.addColorStop(0, "rgba(124, 58, 237, 0.10)");
+          aura2.addColorStop(1, "rgba(250, 248, 244, 0)");
+        }
+        ctx.fillStyle = aura2;
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, CARD.h);
+
+        // Draw animated Three.js panes & waveforms
+        ctx.drawImage(glCanvas, 0, 0);
+
+        // Left-side subtle readability cushion
+        const leftMask = ctx.createLinearGradient(CARD.x, 0, 520, 0);
+        if (!isLight) {
+          leftMask.addColorStop(0, "rgba(17, 22, 41, 0.90)");
+          leftMask.addColorStop(0.72, "rgba(17, 22, 41, 0.56)");
+          leftMask.addColorStop(1, "rgba(17, 22, 41, 0)");
+        } else {
+          leftMask.addColorStop(0, "rgba(249, 247, 243, 0.92)");
+          leftMask.addColorStop(0.72, "rgba(249, 247, 243, 0.58)");
+          leftMask.addColorStop(1, "rgba(249, 247, 243, 0)");
+        }
+        ctx.fillStyle = leftMask;
+        ctx.fillRect(CARD.x, CARD.y, 520, CARD.h);
+
+        // Left Editorial Overlay
+        const tx = 44;
+
+        // Eyebrow badge capsule
+        roundedRectPath(ctx, tx, 34, 212, 24, 12);
+        ctx.fillStyle = isLight ? "rgba(255,255,255,0.78)" : "rgba(255,255,255,0.06)";
+        ctx.fill();
+        ctx.strokeStyle = isLight ? "rgba(20,22,29,0.14)" : "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const livePulse = 0.65 + 0.35 * Math.sin(phase * 2.0);
+        ctx.beginPath();
+        ctx.arc(tx + 14, 46, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? `rgba(5, 150, 105, ${livePulse.toFixed(3)})`
+          : `rgba(52, 211, 153, ${livePulse.toFixed(3)})`;
+        ctx.fill();
+
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.letterSpacing = "0.16em";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = isLight ? "#14161D" : "#E2E8F0";
+        ctx.fillText("SLOT 01 · FLAGSHIP LIVE", tx + 26, 46.5);
+
+        // Title: NYZ OS
+        ctx.textBaseline = "alphabetic";
+        ctx.font = '700 54px "Cormorant Garamond", Georgia, serif';
+        ctx.letterSpacing = "0.04em";
+        ctx.fillStyle = isLight ? "#14161D" : "#FFF7ED";
+        ctx.fillText("NYZ", tx, 118);
+
+        const nyzWidth = ctx.measureText("NYZ").width;
+        const osX = tx + nyzWidth + 14;
+        const osGrad = ctx.createLinearGradient(osX, 74, osX + 95, 120);
+        if (!isLight) {
+          osGrad.addColorStop(0, "#FDBA74");
+          osGrad.addColorStop(0.55, "#F472B6");
+          osGrad.addColorStop(1, "#C084FC");
+        } else {
+          osGrad.addColorStop(0, "#C84B28");
+          osGrad.addColorStop(0.55, "#BE185D");
+          osGrad.addColorStop(1, "#6D28D9");
+        }
+        ctx.font = 'italic 600 58px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = osGrad;
+        ctx.fillText("OS", osX, 118);
+
+        // Crisp 2-line feature summary
+        ctx.font = '400 13.5px "Space Grotesk", sans-serif';
+        ctx.letterSpacing = "0.01em";
+        ctx.fillStyle = isLight ? "#3F4554" : "#CBD5E1";
+        ctx.fillText("Shapeshifting Web OS · OPFS Disk", tx, 148);
+        ctx.fillText("Procedural Web Audio · 60fps Chaos Physics", tx, 169);
+
+        // Stack pills
+        const pills = ["React", "TypeScript", "OPFS", "WebAudio"];
+        let px = tx;
+        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+        ctx.letterSpacing = "0.06em";
+        ctx.textBaseline = "middle";
+        for (const label of pills) {
+          const pw = Math.ceil(ctx.measureText(label).width) + 20;
+          roundedRectPath(ctx, px, 188, pw, 22, 6);
+          ctx.fillStyle = isLight ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.06)";
+          ctx.fill();
+          ctx.strokeStyle = isLight ? "rgba(20,22,29,0.13)" : "rgba(255,255,255,0.18)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = isLight ? "#333846" : "#E2E8F0";
+          ctx.fillText(label, px + 10, 199.5);
+          px += pw + 8;
+        }
+
+        // Bottom CTA
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.letterSpacing = "0.18em";
+        ctx.fillStyle = isLight ? "#C84B28" : "#FDBA74";
+        ctx.fillText("INSPECT REPOSITORY ↗", tx, 236);
+
+        // Razor liquid-silver top bevel shimmer sweep inside card
+        const shimmerX = CARD.x + frameNorm * CARD.w;
+        const rimSweep = ctx.createLinearGradient(shimmerX - 180, 0, shimmerX + 180, 0);
+        if (!isLight) {
+          rimSweep.addColorStop(0, "rgba(255,255,255,0)");
+          rimSweep.addColorStop(0.5, "rgba(255,255,255,0.68)");
+          rimSweep.addColorStop(1, "rgba(255,255,255,0)");
+        } else {
+          rimSweep.addColorStop(0, "rgba(255,255,255,0)");
+          rimSweep.addColorStop(0.5, "rgba(255,255,255,0.95)");
+          rimSweep.addColorStop(1, "rgba(255,255,255,0)");
+        }
+        ctx.fillStyle = rimSweep;
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, 2);
+
+        ctx.restore();
+
+        // Crisp frosted-glass border around rounded card
+        ctx.save();
+        roundedRectPath(ctx, CARD.x + 0.5, CARD.y + 0.5, CARD.w - 1, CARD.h - 1, CARD.r);
+        ctx.strokeStyle = isLight ? "#D8D3C8" : "rgba(255, 255, 255, 0.24)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Top liquid-silver specular edge highlight
+        const topRim = ctx.createLinearGradient(CARD.x + 18, CARD.y, CARD.x + CARD.w - 18, CARD.y);
+        if (!isLight) {
+          topRim.addColorStop(0, "rgba(255,255,255,0.12)");
+          topRim.addColorStop(0.35, "rgba(255,255,255,0.44)");
+          topRim.addColorStop(0.75, "rgba(253,186,116,0.34)");
+          topRim.addColorStop(1, "rgba(255,255,255,0.08)");
+        } else {
+          topRim.addColorStop(0, "rgba(255,255,255,0.35)");
+          topRim.addColorStop(0.5, "rgba(255,255,255,0.98)");
+          topRim.addColorStop(1, "rgba(255,255,255,0.35)");
+        }
+        ctx.beginPath();
+        ctx.moveTo(CARD.x + CARD.r, CARD.y + 0.75);
+        ctx.lineTo(CARD.x + CARD.w - CARD.r, CARD.y + 0.75);
+        ctx.strokeStyle = topRim;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        ctx.restore();
+
+        // Exact 2px safety perimeter lock guarantees seamless blend into GitHub Dark/Light
+        ctx.fillStyle = EDGE_HEX;
+        ctx.fillRect(0, 0, W, 2);
+        ctx.fillRect(0, H - 2, W, 2);
+        ctx.fillRect(0, 0, 2, H);
+        ctx.fillRect(W - 2, 0, 2, H);
+      }
+
+      window.__renderFrame = (frameIndex, totalFrames) => {
+        const frameNorm = frameIndex / totalFrames;
+        const phase = frameNorm * Math.PI * 2;
+
+        // Smooth 2pi-periodic floating & tilting of the 3 OS panes
+        backPane.position.y = 0.42 + Math.sin(phase) * 0.08;
+        backPane.rotation.y = 0.38 + Math.sin(phase) * 0.06;
+
+        centerPane.position.y = 0.0 + Math.cos(phase) * 0.07;
+        centerPane.rotation.y = -0.26 + Math.sin(phase) * 0.08;
+        centerPane.rotation.x = -0.04 + Math.cos(phase) * 0.035;
+
+        frontPane.position.y = -0.34 + Math.sin(phase + 1.4) * 0.085;
+        frontPane.rotation.y = -0.46 + Math.cos(phase) * 0.065;
+
+        chromeRing1.rotation.z = -0.18 + phase;
+        chromeRing2.rotation.z = 0.14 - phase;
+
+        rebuildWaves(phase);
+
+        for (const o of orbs) {
+          const a = o.a0 + phase;
+          o.orb.position.set(
+            Math.cos(a) * o.r,
+            Math.sin(phase * 2.0 + o.a0) * 0.42,
+            Math.sin(a) * (o.r * 0.55),
+          );
+        }
+
+        renderer.render(scene, camera);
+        drawSpotlightFrame(phase, frameNorm);
+      };
+
+      document.fonts.ready.then(() => {
+        window.__renderFrame(0, 72);
+        window.__ready = true;
+      });
+    </script>
+  </body>
+</html>

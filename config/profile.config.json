@@ -1,0 +1,220 @@
+{
+  "identity": {
+    "name": "SARIT BOSE",
+    "handle": "saritbose",
+    "role": "Full-Stack & AI Engineer",
+    "tagline": "Architecting high-signal web systems, applied AI pipelines, and tactile interfaces.",
+    "location": "Kolkata, IN (IST)",
+    "status": "BUILDING IN PUBLIC",
+    "currentQuest": "Ship Flagship Full-Stack SaaS Walking Skeleton",
+    "githubUrl": "https://github.com/saritbose",
+    "linkedinUrl": "https://www.linkedin.com/in/sarit-bose",
+    "instagramUrl": "https://www.instagram.com/saritbosee/",
+    "email": "mailto:saritbose26@gmail.com",
+    "resumeLocked": true,
+    "resumeUrl": "",
+    "portfolioLocked": true,
+    "portfolioUrl": ""
+  },
+  "stack": [
+    {
+      "group": "FRONTEND",
+      "items": [
+        { "name": "TypeScript", "level": "core" },
+        { "name": "React", "level": "core" },
+        { "name": "Next.js", "level": "core" },
+        { "name": "Tailwind CSS", "level": "core" }
+      ]
+    },
+    {
+      "group": "BACKEND & DATA",
+      "items": [
+        { "name": "Node.js", "level": "core" },
+        { "name": "PostgreSQL", "level": "core" },
+        { "name": "FastAPI", "level": "building" },
+        { "name": "Redis", "level": "building" }
+      ]
+    },
+    {
+      "group": "AI & SYSTEMS",
+      "items": [
+        { "name": "Python", "level": "core" },
+        { "name": "LLM / RAG", "level": "building" },
+        { "name": "pgvector", "level": "building" },
+        { "name": "System Design", "level": "building" }
+      ]
+    },
+    {
+      "group": "INFRA & WORKFLOW",
+      "items": [
+        { "name": "Docker", "level": "building" },
+        { "name": "GitHub Actions", "level": "core" },
+        { "name": "Linux / Git", "level": "core" },
+        { "name": "Vercel / Cloud", "level": "core" }
+      ]
+    }
+  ],
+  "projects": {
+    "live": [
+      {
+        "slot": "01",
+        "id": "nyz-os",
+        "title": "NYZ OS",
+        "subtitle": "Shapeshifting Web OS",
+        "description": "Browser OS with OPFS persistence, procedural Web Audio synth & 2D chaos physics.",
+        "stack": ["React", "TypeScript", "OPFS"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/Nyz-OS",
+        "stars": 0,
+        "language": "TypeScript",
+        "lastSignal": "ACTIVE"
+      },
+      {
+        "slot": "02",
+        "id": "craftsy",
+        "title": "CRAFTSY",
+        "subtitle": "Freelance Marketplace",
+        "description": "Full-stack marketplace linking clients & freelancers with JWT auth & MongoDB.",
+        "stack": ["React", "Node.js", "MongoDB"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/Craftsy",
+        "stars": 2,
+        "language": "JavaScript",
+        "lastSignal": "ACTIVE"
+      },
+      {
+        "slot": "03",
+        "id": "uptimepulse",
+        "title": "UPTIMEPULSE",
+        "subtitle": "Uptime & Health Monitor",
+        "description": "Real-time URL monitoring SaaS with latency charts, Clerk auth & Stripe alerts.",
+        "stack": ["React", "Express", "Stripe"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/UptimePulse",
+        "stars": 2,
+        "language": "JavaScript",
+        "lastSignal": "ACTIVE"
+      },
+      {
+        "slot": "04",
+        "id": "slot-ai",
+        "title": "VECTORFORGE",
+        "subtitle": "Applied AI RAG Engine",
+        "description": "Streaming hybrid RAG search API with pgvector indexing & latency evals.",
+        "stack": ["FastAPI", "pgvector", "Python"],
+        "status": "LOCKED",
+        "unlockCondition": "BENCHMARK < 400MS P95",
+        "repoUrl": "https://github.com/saritbose?tab=repositories"
+      },
+      {
+        "slot": "05",
+        "id": "slot-oss",
+        "title": "OSS MERGED",
+        "subtitle": "Open-Source Pull Requests",
+        "description": "Verified bug fixes & features merged across active TypeScript and AI repos.",
+        "stack": ["TypeScript", "Python", "Git"],
+        "status": "LOCKED",
+        "unlockCondition": "MERGE 3 REAL OSS PRS",
+        "repoUrl": "https://github.com/saritbose"
+      },
+      {
+        "slot": "06",
+        "id": "profile-forge",
+        "title": "PROFILE FORGE",
+        "subtitle": "Pure-SVG Studio Compiler",
+        "description": "TypeScript SVG engine compiling 3D projection, color ASCII & live GitHub stats.",
+        "stack": ["TypeScript", "SVG", "Actions"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/saritbose",
+        "stars": 2,
+        "language": "TypeScript",
+        "lastSignal": "ACTIVE"
+      }
+    ],
+    "endgame": [
+      {
+        "slot": "01",
+        "id": "nyz-os",
+        "title": "NYZ OS",
+        "subtitle": "Shapeshifting Web OS",
+        "description": "Zero-asset browser OS with OPFS disk, procedural Web Audio synth & 60fps physics.",
+        "stack": ["React", "TypeScript", "OPFS"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/Nyz-OS",
+        "stars": 148,
+        "language": "TypeScript",
+        "lastSignal": "2d ago"
+      },
+      {
+        "slot": "02",
+        "id": "craftsy",
+        "title": "CRAFTSY",
+        "subtitle": "Freelance Marketplace",
+        "description": "Full-stack marketplace linking clients & freelancers with JWT auth & MongoDB.",
+        "stack": ["React", "Node.js", "MongoDB"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/Craftsy",
+        "stars": 214,
+        "language": "JavaScript",
+        "lastSignal": "5h ago"
+      },
+      {
+        "slot": "03",
+        "id": "uptimepulse",
+        "title": "UPTIMEPULSE",
+        "subtitle": "Uptime & Health Monitor",
+        "description": "Real-time URL monitoring SaaS with latency charts, Clerk auth & Stripe alerts.",
+        "stack": ["React", "Express", "Stripe"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/UptimePulse",
+        "stars": 286,
+        "language": "JavaScript",
+        "lastSignal": "2h ago"
+      },
+      {
+        "slot": "04",
+        "id": "slot-ai",
+        "title": "VECTORFORGE",
+        "subtitle": "Hybrid RAG & Eval Engine",
+        "description": "FastAPI + pgvector semantic search API with streaming citations & cost telemetry.",
+        "stack": ["FastAPI", "pgvector", "Python"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose?tab=repositories",
+        "stars": 319,
+        "language": "Python",
+        "lastSignal": "1d ago"
+      },
+      {
+        "slot": "05",
+        "id": "slot-oss",
+        "title": "OSS MERGED",
+        "subtitle": "41 Merged Pull Requests",
+        "description": "Production bug fixes, perf patches & tests merged in active open-source tooling.",
+        "stack": ["TypeScript", "Python", "Git"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose",
+        "stars": 86,
+        "language": "TypeScript",
+        "lastSignal": "4d ago"
+      },
+      {
+        "slot": "06",
+        "id": "profile-forge",
+        "title": "PROFILE FORGE",
+        "subtitle": "Pure-SVG Studio Compiler",
+        "description": "TypeScript SVG compiler generating 3D math, color ASCII & automated GitHub art.",
+        "stack": ["TypeScript", "SVG", "Actions"],
+        "status": "LIVE",
+        "repoUrl": "https://github.com/saritbose/saritbose",
+        "stars": 114,
+        "language": "TypeScript",
+        "lastSignal": "1h ago"
+      }
+    ]
+  },
+  "quests": [
+    "Ship Flagship Full-Stack SaaS Walking Skeleton",
+    "Merge 3 high-signal open-source PRs in active TypeScript/AI repos",
+    "Maintain daily real commit cadence (zero bots, real builds)"
+  ]
+}

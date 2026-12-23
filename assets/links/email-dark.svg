@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="58" viewBox="0 0 238 58" role="img" aria-label="EMAIL — dark">
+  <title>EMAIL — dark</title>
+  <defs>
+    
+    <linearGradient id="lk-email-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191E34" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#101526" stop-opacity="0.92" />
+    </linearGradient>
+    <filter id="lk-email-dark-sh" x="-10%" y="-25%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#02040A" flood-opacity="0.35" />
+    </filter>
+  
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  </style>
+  
+    <g filter="url(#lk-email-dark-sh)">
+      <rect x="4" y="4" width="230" height="50" rx="12" fill="url(#lk-email-dark-bg)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+    </g>
+    <line x1="16" y1="4.75" x2="222" y2="4.75" stroke="rgba(255, 255, 255, 0.44)" stroke-opacity="0.48" stroke-width="1" />
+    <g transform="translate(15, 17)">
+      
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="#FDBA74" stroke-width="1.5" />
+      <polyline points="4,7 12,13.2 20,7" fill="none" stroke="#FDBA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    </g>
+    <text x="50" y="27" fill="#FFF7ED" font-size="10.2" font-weight="700" letter-spacing="0.14em">EMAIL</text>
+    <text x="50" y="42" class="sans" fill="#B7B1C7" font-size="10.2">saritbose26@gmail.com</text>
+    <text x="221" y="33" text-anchor="end" fill="#FDBA74" font-size="12" font-weight="700">↗</text>
+  
+</svg>

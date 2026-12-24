@@ -460,7 +460,7 @@
 
     <line x1="720" y1="296" x2="948" y2="296" stroke="rgba(20, 22, 29, 0.11)" stroke-width="1" />
     <text x="720" y="317" fill="#757C8A" font-size="10.2" font-weight="600" letter-spacing="0.14em">LAST SIGNAL</text>
-    <text x="948" y="317" text-anchor="end" fill="#059669" font-size="10.2" font-weight="600">2D AGO</text>
+    <text x="948" y="317" text-anchor="end" fill="#059669" font-size="10.2" font-weight="600">3D AGO</text>
     <text x="720" y="338" fill="#C84B28" font-size="12" font-weight="600">saritbose/Craftsy</text>
   
 </svg>

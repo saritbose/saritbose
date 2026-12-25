@@ -69,7 +69,7 @@
       
         <line x1="148" y1="178" x2="148" y2="222" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1" />
         <text x="166" y="194" fill="#B7B1C7" font-size="9.5" font-weight="600" letter-spacing="0.16em">STREAK</text>
-        <text x="166" y="222" class="serif" fill="#FFF7ED" font-size="25" font-weight="700" letter-spacing="0.02em">4d</text>
+        <text x="166" y="222" class="serif" fill="#FFF7ED" font-size="25" font-weight="700" letter-spacing="0.02em">0d</text>
       
         <line x1="286" y1="178" x2="286" y2="222" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1" />
         <text x="304" y="194" fill="#B7B1C7" font-size="9.5" font-weight="600" letter-spacing="0.16em">STARS</text>

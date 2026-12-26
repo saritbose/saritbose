@@ -64,7 +64,7 @@
     <text x="49" y="34.5" fill="#FFF7ED" font-size="9.6" font-weight="600" letter-spacing="0.12em">SIGNAL ONLINE · IST</text>
 
     <!-- Latest Commit Section: Inline Timestamp -->
-    <text x="24" y="70" fill="#7F7A94" font-size="9.6" font-weight="600" letter-spacing="0.14em">LATEST COMMIT<tspan fill="#B7B1C7"> · </tspan><tspan fill="#34D399" font-weight="700">4D AGO</tspan></text>
+    <text x="24" y="70" fill="#7F7A94" font-size="9.6" font-weight="600" letter-spacing="0.14em">LATEST COMMIT<tspan fill="#B7B1C7"> · </tspan><tspan fill="#34D399" font-weight="700">5D AGO</tspan></text>
     <text x="24" y="92" fill="#FDBA74" font-size="11.8" font-weight="600">saritbose/Craftsy</text>
     <text x="24" y="113" class="sans" fill="#FFF7ED" font-size="12.2" font-weight="400">Merge pull request #1 from</text><text x="24" y="130" class="sans" fill="#FFF7ED" font-size="12.2" font-weight="400">saritbose/fix/update-deps</text>
 
